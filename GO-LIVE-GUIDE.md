@@ -95,3 +95,31 @@ I can help set up any of these — including doing the GitHub + Netlify steps wi
 | Edit the homepage headline | `/admin` → Site Settings → Homepage Hero |
 | See the live site | your Netlify address (or your domain once connected) |
 | Add team editors | Netlify → Identity → Invite users |
+
+---
+
+## Part 4 — Rentec setup (needs a Rentec **admin** login, likely Justin's)
+
+The new site plugs into Rentec for applications, rent and listings. Nick's Rentec login doesn't have permission for these settings, so an admin needs to do them once:
+
+1. **Turn on online applications** — Settings → Program → **Rental Applications**. Enable online applications, set the application fee, and turn on applicant-paid screening (credit, criminal, eviction).
+2. **Turn on ACH rent payments** — Settings → Financial → **Online Payments**. Enable ACH, **disable card payments**, and set the processing fee to be paid by the tenant.
+3. **Publish your vacancies** — Properties → open each vacant property → **Marketing Info / Listing**. Add photos and description, check **Publish Online Listing** and **Accept Online Applications**. Published homes appear on the website's Available Rentals page automatically, each with an **Apply** button. (Right now the feed shows 0 listings because none are published.)
+4. **Application notifications** — Settings → Account → **Managers & Users**: make sure Nick, Sue and Justin are set to be notified of new applications.
+5. **Invite tenants to the portal** — Tenants → select tenant → send the **Tenant Portal invite**, so they can pay rent online.
+
+When you switch to **DoorLoop**, update two links in `/admin` → Site Settings → Contact & Business Info: **Tenant portal link** and **Listings feed link**. No code changes needed.
+
+## Part 5 — Who gets form emails (change anytime)
+
+Website form emails are set in **Netlify → your project → Project configuration → Notifications → Emails and webhooks → Form submission notifications**. There's one rule per form:
+
+| Form | Currently goes to | Later |
+|---|---|---|
+| `maintenance` (Maintenance Request) | Nick | Lauren |
+| `contact` (Contact page) | Nick | — |
+| `rental-analysis` (owner leads) | Nick | — |
+
+To change a recipient: delete the rule and add a new one with the new email, choosing that form. You can add several rules per form to send to more than one person.
+
+Applications themselves arrive through Rentec (see Part 4, step 4).
