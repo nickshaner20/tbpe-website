@@ -70,8 +70,8 @@ nav.main-links a:hover{color:var(--teal-d)}
 
 /* ---------- Hero ---------- */
 .hero{position:relative;color:#fff;background:
-  linear-gradient(100deg,rgba(8,26,40,.94) 0%,rgba(8,26,40,.78) 42%,rgba(8,26,40,.28) 100%),
-  url('https://images.unsplash.com/photo-1561063139-e183e66909c4?auto=format&fit=crop&w=2000&q=80') center 55%/cover}
+  linear-gradient(100deg,rgba(8,26,40,.9) 0%,rgba(8,26,40,.62) 40%,rgba(8,26,40,.12) 100%),
+  url('https://images.unsplash.com/photo-1561063139-e183e66909c4?auto=format&fit=crop&w=2000&q=80') center 42%/cover}
 .hero .wrap{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:48px;align-items:center;padding:84px 24px 96px}
 .eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.2);padding:.42rem .95rem;border-radius:999px;font-size:.8rem;font-weight:600;letter-spacing:.03em;color:#cdeee9;margin-bottom:1.3rem}
 .hero h1{color:#fff;font-size:3.3rem;font-weight:700;margin-bottom:1.05rem}
@@ -246,10 +246,10 @@ footer a:hover{color:#fff}
 nav.main-links a.hot{color:var(--teal-d)}
 
 /* ---------- Tampa skyline silhouette divider ---------- */
-.hero .skyline{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:110px;pointer-events:none}
+.hero .skyline{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:150px;pointer-events:none}
 .hero .skyline path{fill:var(--soft)}
-.hero .wrap{padding-bottom:140px!important}
-@media(max-width:900px){.hero .skyline{height:60px}.hero .wrap{padding-bottom:90px!important}}
+.hero .wrap{padding-bottom:170px!important}
+@media(max-width:900px){.hero .skyline{height:80px}.hero .wrap{padding-bottom:100px!important}}
 
 /* ---------- Hero tweaks ---------- */
 .hero .wrap{padding-bottom:70px}
