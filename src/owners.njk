@@ -4,7 +4,7 @@ permalink: "owners.html"
 title: "Property Management for Owners in Tampa Bay | Free Rental Analysis"
 description: "Tampa Bay property management for owners and investors. Low management fee from 7.5%, expert tenant screening, fast leasing, and 24/7 maintenance. Request your free rental analysis today."
 ---
-<section class="phero">
+<section class="phero" style="--hero-img:url('https://images.unsplash.com/photo-1561063139-e183e66909c4?auto=format&fit=crop&w=2000&q=80')">
   <div class="wrap">
     <div class="crumbs"><a href="/">Home</a> › Owners</div>
     <h1>More income. Fewer headaches.</h1>
@@ -77,18 +77,18 @@ description: "Tampa Bay property management for owners and investors. Low manage
       </ul>
     </div>
     <div class="form-card">
-      <form onsubmit="this.style.display='none';document.getElementById('ok').style.display='block';return false">
-        <div class="frow"><div class="field"><label>First name</label><input required placeholder="Jane"></div><div class="field"><label>Last name</label><input required placeholder="Doe"></div></div>
-        <div class="frow"><div class="field"><label>Email</label><input type="email" required placeholder="you@email.com"></div><div class="field"><label>Phone</label><input type="tel" required placeholder="(813) 555-0123"></div></div>
-        <div class="frow one"><div class="field"><label>Property address</label><input required placeholder="123 Main St, Tampa, FL"></div></div>
-        <div class="frow"><div class="field"><label>Property type</label><select><option>Single-family home</option><option>Condo / townhome</option><option>Duplex / multi-unit</option><option>Other</option></select></div><div class="field"><label>Bedrooms</label><select><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div></div>
-        <button class="btn btn-gold btn-lg" style="width:100%;justify-content:center" type="submit">Get My Free Analysis</button>
-        <p class="center" style="font-size:.78rem;color:var(--muted-2);margin-top:.7rem">Demo form — submissions aren't sent yet. We'll connect this to your inbox/CRM at launch.</p>
+      <form name="rental-analysis" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="rental-analysis">
+        <input type="hidden" name="subject" value="New owner lead: free rental analysis · TBPE">
+        <p class="hp"><label>Leave this empty: <input name="bot-field"></label></p>
+        <div class="frow"><div class="field"><label for="o-first">First name</label><input id="o-first" name="first-name" autocomplete="given-name" required></div><div class="field"><label for="o-last">Last name</label><input id="o-last" name="last-name" autocomplete="family-name" required></div></div>
+        <div class="frow"><div class="field"><label for="o-email">Email</label><input id="o-email" name="email" type="email" autocomplete="email" required></div><div class="field"><label for="o-phone">Phone</label><input id="o-phone" name="phone" type="tel" autocomplete="tel" required></div></div>
+        <div class="frow one"><div class="field"><label for="o-addr">Property address</label><input id="o-addr" name="property-address" required placeholder="123 Main St, Tampa, FL"></div></div>
+        <div class="frow"><div class="field"><label for="o-type">Property type</label><select id="o-type" name="property-type"><option>Single-family home</option><option>Condo / townhome</option><option>Duplex / multi-unit</option><option>Other</option></select></div><div class="field"><label for="o-beds">Bedrooms</label><select id="o-beds" name="bedrooms"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5+</option></select></div></div>
+        <div class="frow one"><div class="field"><label for="o-status">Current status</label><select id="o-status" name="status"><option>Vacant now</option><option>Tenant in place</option><option>I live there / moving out</option><option>Buying soon</option></select></div></div>
+        <button class="btn btn-gold btn-lg" style="width:100%;justify-content:center" type="submit">Get my free analysis</button>
+        <p class="center fine" style="margin-top:.7rem">No obligation. We usually reply within one business day.</p>
       </form>
-      <div id="ok" style="display:none;text-align:center;padding:20px">
-        <div style="font-size:2.4rem">✅</div><h3>Thanks — you're all set!</h3>
-        <p style="color:var(--muted)">In the live version, this lands in your inbox and CRM instantly.</p>
-      </div>
     </div>
   </div>
 </section>
