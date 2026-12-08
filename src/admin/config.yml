@@ -29,6 +29,9 @@ collections:
           - { label: "Hours", name: "hours", widget: "string" }
           - { label: "Management fee 'from'", name: "feeFrom", widget: "string" }
           - { label: "Website domain (with https://)", name: "domain", widget: "string" }
+          - { label: "Tenant portal link (Pay Rent button)", name: "tenantPortalUrl", widget: "string", hint: "Where the Pay Rent buttons send tenants. Change this when you move to DoorLoop." }
+          - { label: "Listings feed link (Available Rentals page)", name: "listingsUrl", widget: "string", hint: "Embedded live listings. From Rentec: Settings → Website → iFrame URL." }
+          - { label: "Listings public page", name: "listingsPublicUrl", widget: "string", hint: "Full-page version of the listings, used as a backup link." }
       - name: "homepage"
         label: "Homepage Hero"
         file: "src/_data/home.json"
