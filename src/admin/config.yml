@@ -43,6 +43,22 @@ collections:
           - { label: "Primary button label", name: "ctaPrimary", widget: "string" }
           - { label: "Secondary button label", name: "ctaSecondary", widget: "string" }
 
+  # ---------- Form email routing ----------
+  - name: "routing"
+    label: "Form Email Routing"
+    description: "Who gets emailed when someone submits a form on the website. Use the word me for the Gmail account that sends the emails."
+    files:
+      - name: "recipients"
+        label: "Form recipients"
+        file: "netlify/functions/form-routing.json"
+        fields:
+          - { label: "Sender name shown in emails", name: "fromName", widget: "string" }
+          - { label: "Emergency maintenance requests", name: "emergency", widget: "list", hint: "Everyone here is emailed immediately when a tenant marks a request as Emergency." }
+          - { label: "Regular maintenance requests", name: "maintenance", widget: "list" }
+          - { label: "Contact page messages", name: "contact", widget: "list" }
+          - { label: "Owner leads (free rental analysis)", name: "rental-analysis", widget: "list" }
+          - { label: "Anything else (fallback)", name: "default", widget: "list" }
+
   # ---------- Blog ----------
   - name: "blog"
     label: "Blog Posts"
