@@ -7,17 +7,12 @@ description: "Tampa Bay Property Experts tenants: submit a maintenance request o
 <section class="phero" style="padding:62px 0 54px;--hero-img:url(https://images.unsplash.com/photo-1613318222147-473196f4027a?auto=format&fit=crop&w=2000&q=80)"><div class="wrap">
   <div class="crumbs"><a href="/">Home</a> › <a href="/tenants.html">Renters</a> › Maintenance</div>
   <h1>Maintenance request</h1>
-  <p>Tell us what's going on and add a photo if you can. Your request goes straight to our maintenance team and you'll get a follow-up to schedule the repair.</p>
+  <p>Tell us what's going on, how urgent it is, and add a photo if you can. Emergencies alert our whole team immediately; everything else goes straight to maintenance for scheduling.</p>
 </div></section>
 
 <section style="padding-top:48px"><div class="wrap" style="max-width:820px">
-  <div class="urgent" style="margin-bottom:1.6rem">
-    <span style="font-size:1.4rem">🚨</span>
-    <div><b>Is this an emergency?</b> Flooding or an active leak, no AC in extreme heat, a gas smell, sparking or electrical burning, sewage backup, or anything unsafe: <b>call <a href="tel:{{ site.phoneRaw }}" style="text-decoration:underline">{{ site.phone }}</a> now</b>, 24/7. For gas or fire, get to safety and call 911 first.</div>
-  </div>
-
-  <div class="form-card">
-    <h2 style="font-size:1.5rem;margin-bottom:.3rem">Submit a non-emergency request</h2>
+   <div class="form-card">
+    <h2 style="font-size:1.5rem;margin-bottom:.3rem">Submit a maintenance request</h2>
     <p class="fine" style="margin-bottom:1.2rem">Fields marked <span class="req">*</span> are required.</p>
 
     <form name="maintenance" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data">
@@ -48,10 +43,12 @@ description: "Tampa Bay Property Experts tenants: submit a maintenance request o
           <div class="field"><label for="m-urgency">How urgent is it? <span class="req">*</span></label>
           <select id="m-urgency" name="urgency" required>
             <option value="">Choose one…</option>
-            <option>Urgent: within 24–48 hours</option>
-            <option>Soon: within a week</option>
-            <option>Whenever convenient</option>
-          </select></div></div>
+            <option value="EMERGENCY">🚨 Emergency: active leak/flooding, no AC in extreme heat, no water, electrical hazard, unsafe</option>
+            <option value="Urgent (24–48 hours)">Urgent: needs attention within 24–48 hours</option>
+            <option value="Soon (within a week)">Soon: within the next week</option>
+            <option value="Whenever convenient">Whenever convenient</option>
+          </select>
+          <span class="hint">Emergency requests alert our entire team right away. If there's a fire or you smell gas, get to safety and call 911 first.</span></div></div>
         <div class="frow one"><div class="field"><label for="m-desc">Describe the issue <span class="req">*</span></label><textarea id="m-desc" name="description" rows="5" required placeholder="What's happening, where in the home, and when it started."></textarea></div></div>
         <div class="frow one"><div class="field"><label for="m-photo">Add a photo (optional)</label><input id="m-photo" name="photo" type="file" accept="image/*"><span class="hint">One photo, up to 8 MB. A clear picture helps us send the right technician the first time.</span></div></div>
       </div>
