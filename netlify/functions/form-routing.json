@@ -1,8 +1,43 @@
 {
   "fromName": "TBPE Website",
-  "emergency": ["me", "suealmeda@live.com", "justineskew2015@gmail.com", "laurentbpe@outlook.com"],
-  "maintenance": ["me"],
-  "contact": ["me"],
-  "rental-analysis": ["me"],
-  "default": ["me"]
+  "emergency": [
+    "me",
+    "suealmeda@live.com",
+    "justineskew2015@gmail.com",
+    "laurentbpe@outlook.com"
+  ],
+  "maintenance": [
+    "me"
+  ],
+  "contact": [
+    "me"
+  ],
+  "rental-analysis": [
+    "me"
+  ],
+  "default": [
+    "me"
+  ],
+  "digest": [
+    "me",
+    "laurentbpe@outlook.com"
+  ],
+  "staff": [
+    {
+      "name": "Nick",
+      "email": "me"
+    },
+    {
+      "name": "Lauren",
+      "email": "laurentbpe@outlook.com"
+    },
+    {
+      "name": "Sue",
+      "email": "suealmeda@live.com"
+    },
+    {
+      "name": "Justin",
+      "email": "justineskew2015@gmail.com"
+    }
+  ]
 }
