@@ -8,4 +8,19 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
-  included_files = ["netlify/functions/form-routing.json"]
+  included_files = ["netlify/functions/form-routing.json", "netlify/lib/**"]
+
+[functions."portal-digest"]
+  schedule = "0 12 * * *"
+
+[[redirects]]
+  from = "/api/portal/*"
+  to = "/.netlify/functions/portal-api/:splat"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/portal/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"

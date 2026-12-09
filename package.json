@@ -10,6 +10,7 @@
     "@11ty/eleventy": "^2.0.1"
   },
   "dependencies": {
-    "nodemailer": "^6.9.16"
+    "nodemailer": "^6.9.16",
+    "@netlify/blobs": "^8.1.0"
   }
 }
