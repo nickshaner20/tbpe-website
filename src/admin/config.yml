@@ -58,6 +58,13 @@ collections:
           - { label: "Contact page messages", name: "contact", widget: "list" }
           - { label: "Owner leads (free rental analysis)", name: "rental-analysis", widget: "list" }
           - { label: "Anything else (fallback)", name: "default", widget: "list" }
+          - { label: "Daily open/overdue maintenance email goes to", name: "digest", widget: "list" }
+          - label: "Maintenance portal staff (who can sign in)"
+            name: "staff"
+            widget: "list"
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Email", name: "email", widget: "string" }
 
   # ---------- Blog ----------
   - name: "blog"
