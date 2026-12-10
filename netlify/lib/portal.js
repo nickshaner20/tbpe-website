@@ -10,7 +10,7 @@ function store(event) {
   if (storeOverride) return storeOverride;
   const { getStore, connectLambda } = require("@netlify/blobs");
   if (event && event.blobs && connectLambda) connectLambda(event);
-  return getStore({ name: "maintenance", consistency: "strong" });
+  return getStore({ name: "maintenance" });
 }
 
 // ---------- people ----------
@@ -107,10 +107,10 @@ function dueFrom(priority, fromIso) {
 }
 const clean = (v, max = 4000) => (v == null ? "" : String(v).slice(0, max).trim());
 
+// Request numbers: seconds since Jan 1 2026 (unique, sortable, no shared counter to get out of sync)
 async function nextId(s) {
-  const cur = (await s.get("meta/counter", { type: "json" })) || { n: 1000 };
-  const n = (cur.n || 1000) + 1;
-  await s.setJSON("meta/counter", { n });
+  let n = Math.floor((Date.now() - Date.UTC(2026, 0, 1)) / 1000);
+  while (await s.get(`req/${n}`, { type: "json" })) n += 1;
   return String(n);
 }
 
