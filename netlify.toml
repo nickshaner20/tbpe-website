@@ -8,6 +8,7 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
+  external_node_modules = ["nodemailer"]
   included_files = ["netlify/functions/form-routing.json", "netlify/lib/**"]
 
 [[redirects]]
