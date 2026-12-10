@@ -7,6 +7,7 @@ const routing = require("../functions/form-routing.json");
 let storeOverride = null;
 function setStoreForTests(s) { storeOverride = s; }
 function store(event) {
+  if (event && event.__store) return event.__store;
   if (storeOverride) return storeOverride;
   const { getStore, connectLambda } = require("@netlify/blobs");
   if (event && event.blobs && connectLambda) connectLambda(event);
