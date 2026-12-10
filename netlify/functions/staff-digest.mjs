@@ -1,5 +1,7 @@
 // Daily maintenance summary email (Netlify scheduled function, 12:00 UTC = 7am Eastern in winter).
 import { getStore } from "@netlify/blobs";
+import nodemailer from "nodemailer";
+globalThis.__tbpeNodemailer = nodemailer;
 import digest from "../lib/digest-core.js";
 
 export default async () => {

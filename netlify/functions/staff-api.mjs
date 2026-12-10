@@ -1,6 +1,8 @@
 // Staff maintenance portal API (Netlify Functions 2.0, strongly consistent storage).
 // Reached at /api/portal/* via the rewrite in netlify.toml.
 import { getStore } from "@netlify/blobs";
+import nodemailer from "nodemailer";
+globalThis.__tbpeNodemailer = nodemailer;
 import core from "../lib/portal-api-core.js";
 
 export default async (req) => {
