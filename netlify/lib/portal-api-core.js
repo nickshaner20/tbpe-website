@@ -118,6 +118,44 @@ async function handle(event) {
         return json(200, await P.logHistory(s, rec, user.name, `Tenant emailed: "${msg.slice(0, 120)}${msg.length > 120 ? "…" : ""}"`));
       }
     }
+    if (parts[0] === "applications") {
+      const A = require("./applications.js");
+      const as = A.store(event);
+      const id = parts[1], act = parts[2];
+      if (!id && method === "GET") return json(200, { list: await A.listApplications(as), fee: A.cfg().fee });
+      if (id && !act && method === "GET") {
+        const rec = await A.getApplication(as, id);
+        return rec ? json(200, rec) : json(404, { error: "Not found" });
+      }
+      if (id && !act && method === "PATCH") {
+        const rec = await A.updateApplication(as, id, body, user);
+        return rec ? json(200, rec) : json(404, { error: "Not found" });
+      }
+      if (id && !act && method === "DELETE") {
+        return (await A.deleteApplication(as, id)) ? json(200, { ok: true }) : json(404, { error: "Not found" });
+      }
+      if (id && act === "notes" && method === "POST") {
+        const rec = await A.addAppNote(as, id, body.text, user);
+        return rec ? json(200, rec) : json(404, { error: "Not found" });
+      }
+      if (id && act === "reveal" && method === "POST") {
+        try {
+          const r = await A.revealSecure(as, id, user);
+          if (!r) return json(404, { error: "Not found" });
+          return json(200, { secure: r.secure, rec: await A.getApplication(as, id) });
+        } catch (e) { return json(400, { error: e.message }); }
+      }
+      if (id && act === "delete-ssn" && method === "POST") {
+        const rec = await A.deleteSecure(as, id, user);
+        return rec ? json(200, rec) : json(404, { error: "Not found" });
+      }
+      if (id && act === "mark-paid" && method === "POST") {
+        const rec = await A.markPaid(as, id, { method: body.method || "Other", ref: body.ref, amount: body.amount, verified: true }, user.name);
+        return rec ? json(200, rec) : json(404, { error: "Not found" });
+      }
+      if (id && act === "pay-link" && method === "GET") return json(200, { link: A.payLink(event, id) });
+    }
+
     return json(404, { error: "Unknown route" });
   } catch (err) {
     console.error("Portal API error:", err);
