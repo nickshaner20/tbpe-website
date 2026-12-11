@@ -3,7 +3,15 @@
 const crypto = require("crypto");
 const P = require("./portal.js");
 
-const cfg = () => Object.assign({ fee: 63, currency: "USD", paypalClientId: "", feeNote: "" }, P.routing.application || {});
+const cfg = () => Object.assign({ fee: 60, currency: "USD", paypalEmail: "", feeNote: "" }, P.routing.application || {});
+// Standard PayPal "Buy Now" link (same kind as the old Wix button), tagged with the application number.
+function paypalLink(event, id) {
+  const c = cfg();
+  if (!c.paypalEmail) return "";
+  const q = new URLSearchParams({ cmd: "_xclick", business: c.paypalEmail, item_name: `Rental Application Fee #${id}`, item_number: String(id),
+    amount: Number(c.fee).toFixed(2), currency_code: c.currency || "USD", no_shipping: "1", return: `${P.siteUrl(event)}/apply.html?paid=${id}`, cancel_return: `${P.siteUrl(event)}/apply.html` });
+  return `https://www.paypal.com/cgi-bin/webscr?${q.toString()}`;
+}
 
 // ---------- storage ----------
 let storeOverride = null;
@@ -170,6 +178,14 @@ async function markPaid(s, id, info, by) {
   return saveApp(s, rec, by, `Fee paid: $${rec.fee.amount} via ${rec.fee.method}${rec.fee.ref ? " (" + rec.fee.ref + ")" : ""}${info.verified ? "" : info.method === "PayPal" ? ", not auto-verified, confirm in PayPal" : ""}`);
 }
 
+async function setFeeChoice(s, id, method) {
+  const rec = await getApplication(s, id);
+  if (!rec) return null;
+  if (rec.fee.status === "paid" || rec.fee.choice === method) return rec;
+  rec.fee.choice = method;
+  return saveApp(s, rec, "Applicant", `Chose to pay the fee by ${method}`);
+}
+
 // Optional server-side check of a PayPal order (needs PAYPAL_SECRET env var). Returns {verified, amount, payer} or throws.
 async function verifyPayPal(orderId, appId) {
   const id = cfg().paypalClientId, secret = process.env.PAYPAL_SECRET;
@@ -204,21 +220,28 @@ function summaryText(r) {
     `SSN on file: ${r.ssnLast4 ? "yes (ends " + r.ssnLast4 + "), view in the portal" : r.noSsn === "yes" ? "applicant has no SSN" : "no"}`,
   ].filter(Boolean).join("\n");
 }
-async function emailNew(event, r, paymentReady) {
+async function emailNew(event, r) {
   const portal = `${P.siteUrl(event)}/portal/applications/#${r.id}`;
-  const feeLine = paymentReady ? `Fee: pending (applicant is on the payment step). You'll get a second email when it's paid.` : `Fee: NOT collected online. Payment is not set up yet.`;
   await P.sendMail({
     to: P.recipients("applications"), replyTo: r.email,
     subject: `New rental application #${r.id}: ${fullName(r)}${r.property ? " · " + r.property : ""}`,
-    text: `${summaryText(r)}\n${feeLine}\n\nFull application (SSN, ID, history, references):\n${portal}`,
+    text: `${summaryText(r)}\nFee: $${cfg().fee}, not paid yet. Applicant picks PayPal or Zelle next; if they pick Zelle you'll get an email to text them the Zelle info.\n\nFull application (SSN, ID, history, references):\n${portal}`,
   });
-  const link = payLink(event, r.id);
+  const pp = paypalLink(event, r.id);
   await P.sendMail({
     to: r.email,
     subject: `We received your rental application (#${r.id})`,
     text: `Hi ${r.firstName},\n\nThanks for applying with Tampa Bay Property Experts. Your application #${r.id} is in.\n\n` +
-      (paymentReady ? `If you haven't paid the $${cfg().fee} application fee yet, you can pay securely here:\n${link}\n\n` : `Our team will contact you about the $${cfg().fee} application fee.\n\n`) +
-      `We review applications in the order they're completed and will reach out about next steps. Questions? Call 813.390.0893.\n\nTampa Bay Property Experts`,
+      `The $${cfg().fee} application fee can be paid two ways:\n` + (pp ? `- PayPal: ${pp}\n` : "") +
+      `- Zelle: reply to this email or call 813.390.0893 and we'll text you our Zelle info. Put #${r.id} in the memo.\n\n` +
+      `We start screening once the fee is received, and review applications in the order they're completed. Questions? Call 813.390.0893.\n\nTampa Bay Property Experts`,
+  });
+}
+async function emailZelle(event, r) {
+  await P.sendMail({
+    to: P.recipients("applications"), replyTo: r.email,
+    subject: `Text Zelle info: application #${r.id}, ${fullName(r)}`,
+    text: `${fullName(r)} chose to pay the $${cfg().fee} application fee by Zelle.\n\nPlease text them our Zelle info: ${r.phone}\n(Email: ${r.email})\n\nAsk them to put #${r.id} in the Zelle memo. Mark it paid in the portal when it arrives:\n${P.siteUrl(event)}/portal/applications/#${r.id}`,
   });
 }
 async function emailPaid(event, r) {
@@ -233,5 +256,5 @@ async function emailPaid(event, r) {
 module.exports = {
   cfg, store, setStoreForTests, encrypt, decrypt, validate, createApplication, getApplication, listApplications,
   updateApplication, addAppNote, revealSecure, deleteSecure, deleteApplication, markPaid, verifyPayPal,
-  payToken, checkPayToken, payLink, emailNew, emailPaid, fullName, STATUSES, FIELDS,
+  payToken, checkPayToken, payLink, paypalLink, setFeeChoice, emailNew, emailZelle, emailPaid, fullName, STATUSES, FIELDS,
 };

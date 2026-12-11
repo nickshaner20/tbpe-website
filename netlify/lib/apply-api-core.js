@@ -14,7 +14,7 @@ async function handle(event) {
     const c = A.cfg();
 
     if (parts[0] === "config" && method === "GET") {
-      return json(200, { fee: c.fee, currency: c.currency, paypalClientId: c.paypalClientId || "", feeNote: c.feeNote || "" });
+      return json(200, { fee: c.fee, currency: c.currency, feeNote: c.feeNote || "" });
     }
 
     if (parts[0] === "submit" && method === "POST") {
@@ -24,9 +24,8 @@ async function handle(event) {
       if (errors.length) return json(400, { error: "Please complete the required fields.", fields: errors });
       const h = event.headers || {};
       const rec = await A.createApplication(s, body, { ip: h["x-nf-client-connection-ip"] || h["x-forwarded-for"] || "" });
-      const paymentReady = !!c.paypalClientId;
-      try { await A.emailNew(event, rec, paymentReady); } catch (e) { console.error("Application email failed:", e.message); }
-      return json(201, { ok: true, id: rec.id, payToken: A.payToken(rec.id), fee: c.fee, paymentReady });
+      try { await A.emailNew(event, rec); } catch (e) { console.error("Application email failed:", e.message); }
+      return json(201, { ok: true, id: rec.id, payToken: A.payToken(rec.id), fee: c.fee, paypalUrl: A.paypalLink(event, rec.id) });
     }
 
     if (parts[0] === "status" && method === "GET") {
@@ -34,23 +33,23 @@ async function handle(event) {
       if (!A.checkPayToken(q.id, q.t)) return json(403, { error: "This payment link is invalid or expired. Call 813.390.0893." });
       const rec = await A.getApplication(s, q.id);
       if (!rec) return json(404, { error: "Application not found" });
-      return json(200, { id: rec.id, firstName: rec.firstName, fee: rec.fee.amount, paid: rec.fee.status === "paid" });
+      return json(200, { id: rec.id, firstName: rec.firstName, fee: rec.fee.amount, paid: rec.fee.status === "paid", paypalUrl: A.paypalLink(event, rec.id) });
     }
 
-    if (parts[0] === "paid" && method === "POST") {
+    if (parts[0] === "choice" && method === "POST") {
       if (!A.checkPayToken(body.id, body.token)) return json(403, { error: "Invalid payment session" });
-      const rec = await A.getApplication(s, body.id);
-      if (!rec) return json(404, { error: "Application not found" });
-      if (rec.fee.status === "paid") return json(200, { ok: true, already: true });
-      let v = { verified: false };
-      try { v = await A.verifyPayPal(body.orderId, rec.id); } catch (e) {
-        console.error("PayPal verify failed:", e.message);
-        return json(402, { error: "We couldn't confirm that payment. If you were charged, call 813.390.0893 and we'll sort it out." });
+      const m = body.method === "Zelle" ? "Zelle" : body.method === "PayPal" ? "PayPal" : "";
+      if (!m) return json(400, { error: "Unknown payment method" });
+      const before = await A.getApplication(s, body.id);
+      if (!before) return json(404, { error: "Application not found" });
+      const rec = await A.setFeeChoice(s, body.id, m);
+      if (m === "Zelle" && before.fee.choice !== "Zelle" && rec.fee.status !== "paid") {
+        try { await A.emailZelle(event, rec); } catch (e) { console.error("Zelle email failed:", e.message); }
       }
-      const upd = await A.markPaid(s, rec.id, { method: "PayPal", ref: body.orderId, amount: v.amount || body.amount || c.fee, verified: v.verified, payer: v.payer || body.payer }, "Applicant");
-      try { await A.emailPaid(event, upd); } catch (e) { console.error("Paid email failed:", e.message); }
       return json(200, { ok: true });
     }
+
+    // Fee payments are confirmed by staff in the portal ("Mark paid"), so there is no public "paid" route.
 
     return json(404, { error: "Unknown route" });
   } catch (err) {
