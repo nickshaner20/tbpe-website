@@ -31,7 +31,13 @@ description: "Apply to rent with Tampa Bay Property Experts. One secure online a
 .legal p{margin-bottom:.6rem}
 .paybox{text-align:center;padding:10px 0}
 .paybox .amt{font-family:'Space Grotesk';font-size:2.6rem;font-weight:700;color:var(--navy)}
-#paypal{max-width:420px;margin:18px auto 0}
+.payopts{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:620px;margin:20px auto 0;text-align:left}
+@media(max-width:640px){.payopts{grid-template-columns:1fr}}
+.payopt{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fbfdfe}
+.payopt h3{font-size:1.1rem;margin-bottom:.4rem}.payopt p{font-size:.88rem;color:var(--muted);margin-bottom:.9rem}
+.payopt .btn{width:100%;justify-content:center}
+.paypal-btn{background:#ffc439;color:#111;font-weight:700}.paypal-btn:hover{background:#f2b52a}
+.zelle-btn{background:#6d1ed4;color:#fff;font-weight:700}.zelle-btn:hover{background:#5a17b0}
 .sidecard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:sticky;top:96px}
 .sidecard h3{font-size:1.05rem;margin-bottom:.6rem}.sidecard .checks li{font-size:.88rem;padding:.25rem 0 .25rem 1.7rem}
 .sidecard .checks li::before{top:.3rem;width:1.1rem;height:1.1rem;font-size:.65rem}
@@ -176,7 +182,7 @@ description: "Apply to rent with Tampa Bay Property Experts. One secure online a
     <div class="legal">
       <p>I certify that the information in this application is true, correct and complete. I understand that false, misleading or missing information is grounds for denial, or for termination of a lease if discovered later.</p>
       <p>I authorize Tampa Bay Property Experts and its screening providers to obtain consumer reports about me, including credit, criminal background and eviction history, and to verify my identity, rental history, employment and income by contacting the landlords, employers and references I listed.</p>
-      <p>I understand the application fee of <b class="feeamt">$63</b> per adult applicant is non-refundable once screening begins, and that submitting an application does not guarantee approval or hold a home.</p>
+      <p>I understand the application fee of <b class="feeamt">$60</b> per adult applicant is non-refundable once screening begins, and that submitting an application does not guarantee approval or hold a home.</p>
       <p>Tampa Bay Property Experts follows all federal, state and local Fair Housing laws and does not discriminate based on race, color, religion, sex, national origin, disability, familial status, or any other protected class.</p>
     </div>
     <label class="chk"><input type="checkbox" name="agree" required> I have read and agree to the authorization above. <span class="req">*</span></label>
@@ -199,13 +205,16 @@ description: "Apply to rent with Tampa Bay Property Experts. One secure online a
       <p class="fine" id="payid" style="margin:.4rem 0 1.2rem"></p>
       <div id="paywrap">
         <p style="color:var(--muted)">Last step: pay your application fee</p>
-        <div class="amt feeamt">$63</div>
+        <div class="amt feeamt">$60</div>
         <p class="fine" id="feenote"></p>
-        <div id="paypal"></div>
-        <p class="fine" style="margin-top:12px">Pay with any debit or credit card, PayPal or Venmo. You won't leave this page.</p>
+        <div class="payopts">
+          <div class="payopt"><h3>PayPal</h3><p>Pay with your PayPal account or any debit/credit card through PayPal. Opens in a new tab.</p><a class="btn paypal-btn" id="ppbtn" href="#" target="_blank" rel="noopener">Pay with PayPal</a></div>
+          <div class="payopt"><h3>Zelle</h3><p>Prefer Zelle? Tap below and we'll text you our Zelle info. Put your application # in the memo.</p><button type="button" class="btn zelle-btn" id="zbtn">Pay with Zelle</button></div>
+        </div>
+        <div id="paymsg" style="margin-top:16px"></div>
+        <p class="fine" style="margin-top:12px">We start screening once your fee is received. You'll get a confirmation email with these options too.</p>
       </div>
       <div id="paydone" style="display:none"><p style="font-size:1.05rem;color:var(--ink)">🎉 Fee paid. You're all set.</p><p class="fine" style="margin-top:.5rem">We'll email you a confirmation and contact you about next steps. Questions? Call {{ site.phone }}.</p></div>
-      <div id="paylater" style="display:none"><p style="color:var(--ink)">Our team will contact you about the application fee and next steps.</p><p class="fine" style="margin-top:.5rem">Questions? Call {{ site.phone }}.</p></div>
       <div id="payerr"></div>
     </div>
   </div>
@@ -219,7 +228,7 @@ description: "Apply to rent with Tampa Bay Property Experts. One secure online a
     <li>Employer, supervisor and monthly income</li>
     <li>Names of everyone moving in</li>
     <li>Pet and vehicle details</li>
-    <li>A card, PayPal or Venmo for the <b class="feeamt">$63</b> fee</li>
+    <li>PayPal or Zelle for the <b class="feeamt">$60</b> fee</li>
   </ul>
   <p class="fine" style="margin-top:12px">🔒 Sent over an encrypted connection. Your SSN is stored encrypted and never emailed.</p>
   <p class="fine" style="margin-top:8px">Questions? <a href="tel:{{ site.phoneRaw }}">{{ site.phone }}</a></p>
@@ -228,7 +237,7 @@ description: "Apply to rent with Tampa Bay Property Experts. One secure online a
 
 <script>
 (function(){
-var CFG={fee:63,paypalClientId:"",feeNote:""};
+var CFG={fee:60,feeNote:""};
 var form=document.getElementById("apform"),steps=[].slice.call(document.querySelectorAll(".astep")),cur=0;
 function $(id){return document.getElementById(id)}
 function q(n){return form.elements[n]}
@@ -304,35 +313,28 @@ var busy=false;
 function submit(){if(busy)return;busy=true;var b=$("next");b.disabled=true;b.textContent="Submitting securely…";
   fetch("/api/apply/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(collect())})
   .then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})})
-  .then(function(j){form.reset();form.style.display="none";$("prog").style.display="none";startPay(j.id,j.payToken,j.paymentReady)})
+  .then(function(j){form.reset();form.style.display="none";$("prog").style.display="none";startPay(j.id,j.payToken,j.paypalUrl)})
   .catch(function(e){busy=false;b.disabled=false;b.textContent="Submit application";
     $("formerr").innerHTML='<div class="err">'+esc((e&&e.error)||"We couldn't reach our server. Check your connection and try again, or call {{ site.phone }}.")+'</div>'})}
 
-function startPay(id,tok,ready){var p=$("paystep");p.style.display="block";p.classList.remove("hidden");
+function startPay(id,tok,ppUrl){var p=$("paystep");p.style.display="block";p.classList.remove("hidden");
   $("payid").textContent="Application #"+id+". A confirmation email is on its way.";
   window.scrollTo({top:$("apcard").getBoundingClientRect().top+window.scrollY-90,behavior:"smooth"});
-  if(!ready||!CFG.paypalClientId){show("paywrap",false);show("paylater",true);return}
-  var s=document.createElement("script");
-  s.src="https://www.paypal.com/sdk/js?client-id="+encodeURIComponent(CFG.paypalClientId)+"&currency=USD&intent=capture&enable-funding=venmo";
-  s.onload=function(){paypal.Buttons({style:{layout:"vertical",shape:"rect",label:"pay"},
-    createOrder:function(d,a){return a.order.create({purchase_units:[{amount:{value:String(CFG.fee)},description:"Rental application fee #"+id,custom_id:String(id),invoice_id:"TBPE-APP-"+id}],application_context:{shipping_preference:"NO_SHIPPING"}})},
-    onApprove:function(d,a){return a.order.capture().then(function(det){
-      return fetch("/api/apply/paid",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:id,token:tok,orderId:det.id,amount:CFG.fee,payer:(det.payer||{}).email_address||""})})
-      .then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})})})
-      .then(function(){show("paywrap",false);show("paydone",true);$("payhead").textContent="Application complete"})
-      .catch(function(e){$("payerr").innerHTML='<div class="err">'+esc((e&&e.error)||"Payment went through but we couldn't record it. Please call {{ site.phone }}.")+'</div>'})},
-    onError:function(){$("payerr").innerHTML='<div class="err">The payment didn\'t go through. Please try again or use a different card.</div>'}
-  }).render("#paypal")};
-  s.onerror=function(){$("payerr").innerHTML='<div class="err">The payment window couldn\'t load. Please refresh, or call {{ site.phone }}.</div>'};
-  document.head.appendChild(s)}
+  function choose(m){return fetch("/api/apply/choice",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:id,token:tok,method:m})}).catch(function(){})}
+  if(ppUrl){$("ppbtn").href=ppUrl;$("ppbtn").onclick=function(){choose("PayPal");$("paymsg").innerHTML='<div class="note-box">PayPal opened in a new tab. Once you finish paying there, you\'re all set. We\'ll be in touch about next steps.</div>'}}
+  else{$("ppbtn").closest(".payopt").style.display="none"}
+  $("zbtn").onclick=function(){$("zbtn").disabled=true;choose("Zelle").then(function(){$("zbtn").textContent="Request sent ✓";
+    $("paymsg").innerHTML='<div class="note-box">Got it. Our team will text you our Zelle info shortly (during business hours). Please put <b>#'+esc(id)+'</b> in the Zelle memo.</div>'})}}
 
 // pay-later link: /apply.html?pay=ID&t=TOKEN
 var sp=new URLSearchParams(location.search);
 fetch("/api/apply/config").then(function(r){return r.json()}).then(function(c){CFG=c;setFee()}).catch(function(){}).then(function(){
+  if(sp.get("paid")){form.style.display="none";$("prog").style.display="none";var p=$("paystep");p.style.display="block";show("paywrap",false);show("paydone",true);
+    $("payhead").textContent="Thank you!";$("payid").textContent="Application #"+sp.get("paid");return}
   if(sp.get("pay")){form.style.display="none";$("prog").style.display="none";
     fetch("/api/apply/status?id="+encodeURIComponent(sp.get("pay"))+"&t="+encodeURIComponent(sp.get("t")||"")).then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})})
     .then(function(j){if(j.paid){var p=$("paystep");p.style.display="block";show("paywrap",false);show("paydone",true);$("payhead").textContent="Already paid";$("payid").textContent="Application #"+j.id}
-      else{startPay(j.id,sp.get("t"),true);$("payhead").textContent="Hi "+j.firstName+", pay your application fee"}})
+      else{startPay(j.id,sp.get("t"),j.paypalUrl);$("payhead").textContent="Hi "+j.firstName+", pay your application fee"}})
     .catch(function(e){var p=$("paystep");p.style.display="block";show("paywrap",false);$("payhead").textContent="Link problem";$("payerr").innerHTML='<div class="err">'+esc((e&&e.error)||"Something went wrong.")+'</div>'})}
 });
 setFee();sync();go(0);
