@@ -18,6 +18,17 @@
   "default": [
     "me"
   ],
+  "applications": [
+    "me",
+    "suealmeda@live.com",
+    "justineskew2015@gmail.com"
+  ],
+  "application": {
+    "fee": 63,
+    "currency": "USD",
+    "paypalClientId": "",
+    "feeNote": "Includes online processing. Non-refundable. One fee per adult applicant."
+  },
   "digest": [
     "me",
     "laurentbpe@outlook.com"

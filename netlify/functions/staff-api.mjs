@@ -14,6 +14,7 @@ export default async (req) => {
     queryStringParameters: Object.fromEntries(url.searchParams),
     body: req.method === "GET" || req.method === "HEAD" ? "" : await req.text(),
     __store: getStore({ name: "maintenance", consistency: "strong" }),
+    __appStore: getStore({ name: "applications", consistency: "strong" }),
   };
   const r = await core.handle(event);
   return new Response(r.body, { status: r.statusCode, headers: r.headers });
