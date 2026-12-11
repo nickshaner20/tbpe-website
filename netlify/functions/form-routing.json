@@ -24,10 +24,10 @@
     "justineskew2015@gmail.com"
   ],
   "application": {
-    "fee": 63,
+    "fee": 60,
     "currency": "USD",
-    "paypalClientId": "",
-    "feeNote": "Includes online processing. Non-refundable. One fee per adult applicant."
+    "paypalEmail": "suealmeda@live.com",
+    "feeNote": "Non-refundable. One fee per adult applicant."
   },
   "digest": [
     "me",
