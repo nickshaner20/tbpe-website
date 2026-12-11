@@ -59,6 +59,15 @@ collections:
           - { label: "Owner leads (free rental analysis)", name: "rental-analysis", widget: "list" }
           - { label: "Anything else (fallback)", name: "default", widget: "list" }
           - { label: "Daily open/overdue maintenance email goes to", name: "digest", widget: "list" }
+          - { label: "New rental applications (no SSN is ever emailed)", name: "applications", widget: "list" }
+          - label: "Application fee & payment"
+            name: "application"
+            widget: "object"
+            fields:
+              - { label: "Fee per adult applicant ($)", name: "fee", widget: "number", value_type: "float" }
+              - { label: "Currency", name: "currency", widget: "hidden", default: "USD" }
+              - { label: "PayPal Client ID (public; leave blank to turn off online payment)", name: "paypalClientId", widget: "string", required: false }
+              - { label: "Fee note shown to applicants", name: "feeNote", widget: "string", required: false }
           - label: "Maintenance portal staff (who can sign in)"
             name: "staff"
             widget: "list"
