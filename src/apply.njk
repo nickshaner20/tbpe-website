@@ -1,58 +1,340 @@
 ---
 layout: base.njk
 permalink: "apply.html"
-title: "Apply for a Rental | Tampa Bay Property Experts"
-description: "Apply for a Tampa Bay rental home online. One secure application: fill it out, pay the application fee and complete screening in a single step."
+title: "Rental Application | Tampa Bay Property Experts"
+description: "Apply to rent with Tampa Bay Property Experts. One secure online application for any of our Tampa Bay homes. Pay the application fee right on the page."
 ---
-<section class="phero" style="--hero-img:url(https://images.unsplash.com/photo-1758464644050-05eb04e24c36?auto=format&fit=crop&w=2000&q=80)"><div class="wrap">
+<style>
+.apgrid{display:grid;grid-template-columns:1fr 300px;gap:28px;align-items:start}
+@media(max-width:960px){.apgrid{grid-template-columns:1fr}.apside{order:-1}}
+.prog{display:flex;gap:6px;margin-bottom:22px}
+.prog i{flex:1;height:6px;border-radius:9px;background:var(--line)}
+.prog i.on{background:var(--teal)}
+.stepname{color:var(--teal-d);font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-family:'Space Grotesk'}
+.astep h2{font-size:1.5rem;margin:.2rem 0 .3rem}
+.astep>.fine{margin-bottom:1.2rem}
+.astep{display:none}.astep.on{display:block}
+.navrow{display:flex;justify-content:space-between;gap:10px;margin-top:1.4rem}
+.chk{display:flex;gap:.55rem;align-items:flex-start;font-size:.92rem;color:var(--ink);cursor:pointer;margin:.3rem 0}
+.chk input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--teal)}
+.yn{display:flex;gap:18px;flex-wrap:wrap}.yn label{display:flex;gap:6px;align-items:center;font-weight:500;font-family:Inter}
+.yn input{width:18px;height:18px;accent-color:var(--teal)}
+.q{padding:14px 0;border-bottom:1px dashed var(--line)}.q p{font-weight:600;color:var(--navy);margin-bottom:.45rem;font-family:'Space Grotesk'}
+.subhead{font-size:1rem;margin:1.2rem 0 .7rem;color:var(--navy)}
+.ssnwrap{position:relative}.ssnwrap button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--teal-d);font-weight:600;cursor:pointer;font-size:.8rem}
+.field input.bad,.field select.bad,.field textarea.bad{border-color:var(--coral);box-shadow:0 0 0 3px rgba(255,107,87,.12)}
+.err{background:#fff4f2;border:1px solid #ffd3cc;color:#a3281a;border-radius:10px;padding:10px 14px;margin-top:12px;font-size:.92rem}
+.review{font-size:.9rem}.review h4{margin:1rem 0 .4rem;font-size:.95rem;color:var(--teal-d)}
+.review dl{display:grid;grid-template-columns:200px 1fr;gap:4px 12px}.review dt{color:var(--muted)}
+@media(max-width:600px){.review dl{grid-template-columns:1fr}}
+.legal{background:var(--soft);border-radius:12px;padding:16px 18px;font-size:.86rem;color:var(--muted);max-height:240px;overflow:auto;margin-bottom:12px}
+.legal p{margin-bottom:.6rem}
+.paybox{text-align:center;padding:10px 0}
+.paybox .amt{font-family:'Space Grotesk';font-size:2.6rem;font-weight:700;color:var(--navy)}
+#paypal{max-width:420px;margin:18px auto 0}
+.sidecard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:sticky;top:96px}
+.sidecard h3{font-size:1.05rem;margin-bottom:.6rem}.sidecard .checks li{font-size:.88rem;padding:.25rem 0 .25rem 1.7rem}
+.sidecard .checks li::before{top:.3rem;width:1.1rem;height:1.1rem;font-size:.65rem}
+</style>
+
+<section class="phero" style="padding:58px 0 50px;--hero-img:url(https://images.unsplash.com/photo-1758464644050-05eb04e24c36?auto=format&fit=crop&w=2000&q=80)"><div class="wrap">
   <div class="crumbs"><a href="/">Home</a> › <a href="/tenants.html">Renters</a> › Apply</div>
-  <h1>Apply in one secure step</h1>
-  <p>Fill out your application, pay the fee and complete your background, credit and eviction screening all in one place. No emailing documents, no phone tag, and no giving out your Social Security number over the phone.</p>
+  <h1>Rental application</h1>
+  <p>One secure application for any of our Tampa Bay homes. It takes about 10–15 minutes, works on your phone, and you pay the application fee right here at the end.</p>
 </div></section>
 
-<section style="padding-top:56px">
-  <div class="wrap" style="display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:start">
-    <div class="action-card">
-      <div class="kicker" style="color:var(--gold)">Start here</div>
-      <h2 style="font-size:2rem;margin:.5rem 0 .8rem">Pick your home, then click Apply</h2>
-      <p>Applications are tied to the specific home you want, so start on our Available Rentals page. Find the home, click <b style="color:#fff">Apply</b>, and the secure application opens in a new tab.</p>
-      <a class="btn btn-gold btn-lg" href="/rentals.html">Browse available homes &amp; apply →</a>
-      <p class="fine" style="margin-top:1rem">The application fee is per adult applicant and is shown before you pay. It covers your screening reports.</p>
+<section style="padding-top:44px"><div class="wrap apgrid">
+<div class="form-card" id="apcard">
+  <div class="prog" id="prog"></div>
+  <form id="apform" novalidate autocomplete="on">
+  <p class="hp"><label>Leave empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+
+  <!-- 1 -->
+  <div class="astep" data-name="The home">
+    <div class="stepname">Step 1 of 8</div><h2>The home you want</h2>
+    <p class="fine">You don't need a specific listing to apply. Tell us what you're interested in and we'll match you.</p>
+    <div class="frow one"><div class="field"><label for="a-property">Property address you're applying for</label><input id="a-property" name="property" placeholder="e.g. 1234 Main St, Tampa, or “Any 3-bed in Carrollwood”"><span class="hint">Leave blank if you're not sure yet.</span></div></div>
+    <div class="frow"><div class="field"><label for="a-movein">Desired move-in date <span class="req">*</span></label><input id="a-movein" name="moveIn" type="date" required></div>
+      <div class="field"><label for="a-term">Lease length</label><select id="a-term" name="leaseTerm"><option>12 months</option><option>Longer than 12 months</option><option>Shorter (ask about availability)</option></select></div></div>
+    <div class="frow one"><div class="field"><label for="a-heard">How did you hear about us?</label><select id="a-heard" name="heardFrom"><option value="">Choose one…</option><option>Zillow</option><option>Our website</option><option>Yard sign</option><option>Facebook</option><option>Friend or family</option><option>Other</option></select></div></div>
+  </div>
+
+  <!-- 2 -->
+  <div class="astep" data-name="About you">
+    <div class="stepname">Step 2 of 8</div><h2>About you</h2>
+    <p class="fine">Enter your name exactly as it appears on your ID. We need your full legal name, including middle name, to run an accurate background check.</p>
+    <div class="frow three"><div class="field"><label for="a-first">Legal first name <span class="req">*</span></label><input id="a-first" name="firstName" autocomplete="given-name" required></div>
+      <div class="field"><label for="a-middle">Middle name <span class="req">*</span></label><input id="a-middle" name="middleName" autocomplete="additional-name" required></div>
+      <div class="field"><label for="a-last">Legal last name <span class="req">*</span></label><input id="a-last" name="lastName" autocomplete="family-name" required></div></div>
+    <div class="frow"><label class="chk"><input type="checkbox" name="noMiddleName" id="a-nomiddle"> I don't have a middle name</label>
+      <div class="field"><label for="a-suffix">Suffix</label><select id="a-suffix" name="suffix"><option value="">None</option><option>Jr.</option><option>Sr.</option><option>II</option><option>III</option><option>IV</option></select></div></div>
+    <div class="frow one"><div class="field"><label for="a-other">Other names used (maiden or previous names)</label><input id="a-other" name="otherNames"></div></div>
+    <div class="frow"><div class="field"><label for="a-dob">Date of birth <span class="req">*</span></label><input id="a-dob" name="dob" type="date" required autocomplete="bday"></div>
+      <div class="field"><label for="a-phone">Mobile phone <span class="req">*</span></label><input id="a-phone" name="phone" type="tel" required autocomplete="tel"></div></div>
+    <div class="frow one"><div class="field"><label for="a-email">Email <span class="req">*</span></label><input id="a-email" name="email" type="email" required autocomplete="email"><span class="hint">We'll send your confirmation and updates here.</span></div></div>
+    <h3 class="subhead">🔒 Identity for screening</h3>
+    <div class="note-box" style="margin-bottom:14px">Your Social Security number is encrypted the moment you submit. It is never emailed, and only our licensed office staff can view it, to run your screening.</div>
+    <div class="frow"><div class="field"><label for="a-ssn">Social Security number <span class="req">*</span></label><div class="ssnwrap"><input id="a-ssn" name="ssn" type="password" inputmode="numeric" autocomplete="off" placeholder="XXX-XX-XXXX" maxlength="11" required><button type="button" data-show="a-ssn">Show</button></div></div>
+      <div class="field"><label for="a-ssn2">Confirm SSN <span class="req">*</span></label><div class="ssnwrap"><input id="a-ssn2" type="password" inputmode="numeric" autocomplete="off" placeholder="XXX-XX-XXXX" maxlength="11" required><button type="button" data-show="a-ssn2">Show</button></div></div></div>
+    <label class="chk"><input type="checkbox" name="noSsn" id="a-nossn"> I don't have a Social Security number (we'll contact you about other screening options)</label>
+    <div class="frow three" style="margin-top:14px"><div class="field"><label for="a-idtype">Photo ID type</label><select id="a-idtype" name="idType"><option>Driver's license</option><option>State ID</option><option>Passport</option><option>Other government ID</option></select></div>
+      <div class="field"><label for="a-idnum">ID number</label><input id="a-idnum" name="idNumber" autocomplete="off"></div>
+      <div class="field"><label for="a-idstate">Issuing state</label><input id="a-idstate" name="idState" placeholder="FL"></div></div>
+  </div>
+
+  <!-- 3 -->
+  <div class="astep" data-name="Household">
+    <div class="stepname">Step 3 of 8</div><h2>Who will live in the home</h2>
+    <p class="fine">Every adult 18 or older who will live in the home fills out their own application.</p>
+    <div class="frow"><div class="field"><label for="a-adults">Adults (18+), including you <span class="req">*</span></label><select id="a-adults" name="adults" required><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></div>
+      <div class="field"><label for="a-minors">Children under 18</label><select id="a-minors" name="minors"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></div></div>
+    <div class="frow one" id="row-co"><div class="field"><label for="a-co">Names of the other adults and how they're related to you</label><textarea id="a-co" name="coApplicants" rows="2" placeholder="e.g. Jane Smith (spouse), Mark Lee (roommate)"></textarea></div></div>
+    <div class="frow one" id="row-minors"><div class="field"><label for="a-minord">Children's first names and ages</label><textarea id="a-minord" name="minorDetails" rows="2"></textarea></div></div>
+    <div class="q"><p>Will any pets live in the home?</p><div class="yn"><label><input type="radio" name="hasPets" value="no" checked> No</label><label><input type="radio" name="hasPets" value="yes"> Yes</label></div></div>
+    <div class="frow one" id="row-pets" style="margin-top:12px"><div class="field"><label for="a-pets">Pet details <span class="req">*</span></label><textarea id="a-pets" name="petDetails" rows="2" placeholder="Type, breed, weight and age of each pet"></textarea></div></div>
+    <label class="chk" style="margin-top:10px"><input type="checkbox" name="assistanceAnimal"> I have a service or assistance animal (these aren't pets; no pet fees apply)</label>
+    <div class="frow one" style="margin-top:14px"><div class="field"><label for="a-veh">Vehicles that will be parked at the home</label><textarea id="a-veh" name="vehicles" rows="2" placeholder="Year, make, model, color and plate # (and state) for each"></textarea></div></div>
+  </div>
+
+  <!-- 4 -->
+  <div class="astep" data-name="Residence history">
+    <div class="stepname">Step 4 of 8</div><h2>Where you live now</h2>
+    <p class="fine">We contact your current landlord as part of screening.</p>
+    <div class="frow"><div class="field"><label for="a-cst">Street address <span class="req">*</span></label><input id="a-cst" name="curStreet" required autocomplete="address-line1"></div>
+      <div class="field"><label for="a-cun">Apt / unit</label><input id="a-cun" name="curUnit" autocomplete="address-line2"></div></div>
+    <div class="frow three"><div class="field"><label for="a-cci">City <span class="req">*</span></label><input id="a-cci" name="curCity" required autocomplete="address-level2"></div>
+      <div class="field"><label for="a-cs">State <span class="req">*</span></label><input id="a-cs" name="curState" required autocomplete="address-level1" value="FL"></div>
+      <div class="field"><label for="a-cz">ZIP <span class="req">*</span></label><input id="a-cz" name="curZip" required inputmode="numeric" autocomplete="postal-code"></div></div>
+    <div class="frow three"><div class="field"><label for="a-csince">Moved in (month/year) <span class="req">*</span></label><input id="a-csince" name="curSince" type="month" required></div>
+      <div class="field"><label for="a-chous">You currently…</label><select id="a-chous" name="curHousing"><option>Rent</option><option>Own</option><option>Live with family/friends</option><option>Other</option></select></div>
+      <div class="field"><label for="a-crent">Monthly rent / mortgage ($)</label><input id="a-crent" name="curRent" inputmode="decimal"></div></div>
+    <div id="cur-ll"><div class="frow three"><div class="field"><label for="a-cll">Landlord / property manager</label><input id="a-cll" name="curLandlord"></div>
+      <div class="field"><label for="a-cllp">Landlord phone</label><input id="a-cllp" name="curLandlordPhone" type="tel"></div>
+      <div class="field"><label for="a-clle">Landlord email</label><input id="a-clle" name="curLandlordEmail" type="email"></div></div></div>
+    <div class="frow one"><div class="field"><label for="a-crsn">Why are you moving?</label><input id="a-crsn" name="curReason"></div></div>
+    <div id="prevres"><h3 class="subhead">Previous address</h3><p class="fine" style="margin-bottom:10px">Because you've been at your current address less than 2 years.</p>
+      <div class="frow"><div class="field"><label for="a-pst">Street address</label><input id="a-pst" name="prevStreet"></div><div class="field"><label for="a-pun">Apt / unit</label><input id="a-pun" name="prevUnit"></div></div>
+      <div class="frow three"><div class="field"><label for="a-pci">City</label><input id="a-pci" name="prevCity"></div><div class="field"><label for="a-ps">State</label><input id="a-ps" name="prevState"></div><div class="field"><label for="a-pz">ZIP</label><input id="a-pz" name="prevZip" inputmode="numeric"></div></div>
+      <div class="frow three"><div class="field"><label for="a-pf">From (month/year)</label><input id="a-pf" name="prevFrom" type="month"></div><div class="field"><label for="a-pt">To (month/year)</label><input id="a-pt" name="prevTo" type="month"></div><div class="field"><label for="a-prent">Monthly rent ($)</label><input id="a-prent" name="prevRent" inputmode="decimal"></div></div>
+      <div class="frow"><div class="field"><label for="a-pll">Landlord / property manager</label><input id="a-pll" name="prevLandlord"></div><div class="field"><label for="a-pllp">Landlord phone</label><input id="a-pllp" name="prevLandlordPhone" type="tel"></div></div>
+      <div class="frow one"><div class="field"><label for="a-prsn">Why did you leave?</label><input id="a-prsn" name="prevReason"></div></div>
     </div>
-    <div class="card">
-      <h3 style="margin-bottom:.8rem">How it works</h3>
-      <div class="steps">
-        <div class="step"><div class="n"></div><div><h4>Apply online</h4><p>About 10–15 minutes. You can do it from your phone.</p></div></div>
-        <div class="step"><div class="n"></div><div><h4>Pay the fee</h4><p>Pay securely online as part of the application.</p></div></div>
-        <div class="step"><div class="n"></div><div><h4>Secure screening</h4><p>Credit, criminal and eviction checks run automatically. Your SSN goes into the encrypted application only.</p></div></div>
-        <div class="step"><div class="n"></div><div><h4>Hear back fast</h4><p>Our team reviews and contacts you about next steps.</p></div></div>
+  </div>
+
+  <!-- 5 -->
+  <div class="astep" data-name="Income">
+    <div class="stepname">Step 5 of 8</div><h2>Work &amp; income</h2>
+    <p class="fine">We'll ask for proof of income (pay stubs, offer letter or bank statements) after you apply.</p>
+    <div class="frow"><div class="field"><label for="a-emps">Employment status <span class="req">*</span></label><select id="a-emps" name="empStatus" required><option value="">Choose one…</option><option>Employed full-time</option><option>Employed part-time</option><option>Self-employed</option><option>Retired</option><option>Student</option><option>Not currently employed</option></select></div>
+      <div class="field"><label for="a-inc">Gross monthly income, before taxes ($) <span class="req">*</span></label><input id="a-inc" name="income" inputmode="decimal" required></div></div>
+    <div id="empfields">
+      <div class="frow"><div class="field"><label for="a-emp">Employer / business name <span class="req">*</span></label><input id="a-emp" name="employer" autocomplete="organization"></div>
+        <div class="field"><label for="a-pos">Position / job title</label><input id="a-pos" name="position" autocomplete="organization-title"></div></div>
+      <div class="frow three"><div class="field"><label for="a-sup">Supervisor name</label><input id="a-sup" name="supervisor"></div>
+        <div class="field"><label for="a-empp">Employer phone</label><input id="a-empp" name="employerPhone" type="tel"></div>
+        <div class="field"><label for="a-empsince">Start date (month/year)</label><input id="a-empsince" name="empSince" type="month"></div></div>
+      <div class="frow one"><div class="field"><label for="a-empa">Employer address</label><input id="a-empa" name="employerAddress"></div></div>
+    </div>
+    <div id="prevemp"><h3 class="subhead">Previous employer</h3><p class="fine" style="margin-bottom:10px">Because you've been at your current job less than 2 years.</p>
+      <div class="frow"><div class="field"><label for="a-pemp">Employer</label><input id="a-pemp" name="prevEmployer"></div><div class="field"><label for="a-ppos">Position</label><input id="a-ppos" name="prevPosition"></div></div>
+      <div class="frow"><div class="field"><label for="a-psup">Supervisor</label><input id="a-psup" name="prevSupervisor"></div><div class="field"><label for="a-pempp">Phone</label><input id="a-pempp" name="prevEmployerPhone" type="tel"></div></div>
+      <div class="frow"><div class="field"><label for="a-pef">From (month/year)</label><input id="a-pef" name="prevEmpFrom" type="month"></div><div class="field"><label for="a-pet">To (month/year)</label><input id="a-pet" name="prevEmpTo" type="month"></div></div>
+    </div>
+    <h3 class="subhead">Other income</h3>
+    <div class="frow"><div class="field"><label for="a-ois">Source (child support, benefits, housing voucher, etc.)</label><input id="a-ois" name="otherIncomeSource"></div>
+      <div class="field"><label for="a-oi">Monthly amount ($)</label><input id="a-oi" name="otherIncome" inputmode="decimal"></div></div>
+  </div>
+
+  <!-- 6 -->
+  <div class="astep" data-name="Emergency contact">
+    <div class="stepname">Step 6 of 8</div><h2>Emergency contact</h2>
+    <p class="fine">Someone who doesn't live with you that we can reach in an emergency.</p>
+    <div class="frow"><div class="field"><label for="a-ecn">Contact's full name <span class="req">*</span></label><input id="a-ecn" name="ecName" required></div>
+      <div class="field"><label for="a-ecr">Their relationship to you <span class="req">*</span></label><input id="a-ecr" name="ecRelationship" required placeholder="e.g. Mother, friend"></div></div>
+    <div class="frow"><div class="field"><label for="a-ecp">Their phone <span class="req">*</span></label><input id="a-ecp" name="ecPhone" type="tel" required></div>
+      <div class="field"><label for="a-ece">Their email</label><input id="a-ece" name="ecEmail" type="email"></div></div>
+    <div class="frow one"><div class="field"><label for="a-eca">Their address</label><input id="a-eca" name="ecAddress"></div></div>
+  </div>
+
+  <!-- 7 -->
+  <div class="astep" data-name="Background">
+    <div class="stepname">Step 7 of 8</div><h2>Background questions</h2>
+    <p class="fine">Answer for yourself and your spouse, if applicable. A “yes” doesn't automatically disqualify you. Please explain below.</p>
+    <div class="q"><p>Have you or your spouse ever been evicted, or left a rental owing money to a landlord? <span class="req">*</span></p><div class="yn"><label><input type="radio" name="qEviction" value="No" required> No</label><label><input type="radio" name="qEviction" value="Yes"> Yes</label></div></div>
+    <div class="q"><p>In the last 2 years, have you or your spouse been approved for a rental and then not moved in? <span class="req">*</span></p><div class="yn"><label><input type="radio" name="qApplied" value="No" required> No</label><label><input type="radio" name="qApplied" value="Yes"> Yes</label></div></div>
+    <div class="q"><p>Have you or your spouse ever been convicted of a crime, or had adjudication withheld? <span class="req">*</span></p><div class="yn"><label><input type="radio" name="qCrime" value="No" required> No</label><label><input type="radio" name="qCrime" value="Yes"> Yes</label></div></div>
+    <div class="frow one" id="row-explain" style="margin-top:14px"><div class="field"><label for="a-exp">Please explain any “yes” answers <span class="req">*</span></label><textarea id="a-exp" name="qExplain" rows="3"></textarea></div></div>
+    <div class="frow one" style="margin-top:14px"><div class="field"><label for="a-com">Anything else you'd like us to know?</label><textarea id="a-com" name="comments" rows="2"></textarea></div></div>
+  </div>
+
+  <!-- 8 -->
+  <div class="astep" data-name="Review & sign">
+    <div class="stepname">Step 8 of 8</div><h2>Review &amp; sign</h2>
+    <p class="fine">Check your answers. Use <b>Back</b> to fix anything.</p>
+    <div class="review" id="review"></div>
+    <h3 class="subhead">Authorization</h3>
+    <div class="legal">
+      <p>I certify that the information in this application is true, correct and complete. I understand that false, misleading or missing information is grounds for denial, or for termination of a lease if discovered later.</p>
+      <p>I authorize Tampa Bay Property Experts and its screening providers to obtain consumer reports about me, including credit, criminal background and eviction history, and to verify my identity, rental history, employment and income by contacting the landlords, employers and references I listed.</p>
+      <p>I understand the application fee of <b class="feeamt">$63</b> per adult applicant is non-refundable once screening begins, and that submitting an application does not guarantee approval or hold a home.</p>
+      <p>Tampa Bay Property Experts follows all federal, state and local Fair Housing laws and does not discriminate based on race, color, religion, sex, national origin, disability, familial status, or any other protected class.</p>
+    </div>
+    <label class="chk"><input type="checkbox" name="agree" required> I have read and agree to the authorization above. <span class="req">*</span></label>
+    <div class="frow" style="margin-top:12px"><div class="field"><label for="a-sig">Type your full legal name to sign <span class="req">*</span></label><input id="a-sig" name="signature" required autocomplete="off"></div>
+      <div class="field"><label>Date</label><input id="a-sigdate" disabled></div></div>
+  </div>
+
+  <div class="navrow" id="navrow">
+    <button type="button" class="btn btn-ghost" id="back" style="border:1px solid var(--line)">← Back</button>
+    <button type="button" class="btn btn-primary btn-lg" id="next">Continue →</button>
+  </div>
+  <div id="formerr"></div>
+  </form>
+
+  <!-- PAY -->
+  <div id="paystep" class="hidden" style="display:none">
+    <div class="paybox">
+      <div class="big-check" style="width:64px;height:64px;border-radius:50%;background:rgba(19,181,166,.14);color:var(--teal-d);display:grid;place-items:center;font-size:1.8rem;margin:0 auto 1rem">✓</div>
+      <h2 style="font-size:1.6rem" id="payhead">Application received</h2>
+      <p class="fine" id="payid" style="margin:.4rem 0 1.2rem"></p>
+      <div id="paywrap">
+        <p style="color:var(--muted)">Last step: pay your application fee</p>
+        <div class="amt feeamt">$63</div>
+        <p class="fine" id="feenote"></p>
+        <div id="paypal"></div>
+        <p class="fine" style="margin-top:12px">Pay with any debit or credit card, PayPal or Venmo. You won't leave this page.</p>
       </div>
+      <div id="paydone" style="display:none"><p style="font-size:1.05rem;color:var(--ink)">🎉 Fee paid. You're all set.</p><p class="fine" style="margin-top:.5rem">We'll email you a confirmation and contact you about next steps. Questions? Call {{ site.phone }}.</p></div>
+      <div id="paylater" style="display:none"><p style="color:var(--ink)">Our team will contact you about the application fee and next steps.</p><p class="fine" style="margin-top:.5rem">Questions? Call {{ site.phone }}.</p></div>
+      <div id="payerr"></div>
     </div>
   </div>
-</section>
+</div>
 
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="card" style="padding:34px">
-      <div class="kicker">Save time</div>
-      <h2 style="font-size:1.7rem;margin:.4rem 0 1.2rem">Have these ready before you start</h2>
-      <ul class="checks need-list">
-        <li>A valid government-issued photo ID</li>
-        <li>Proof of income (recent pay stubs, offer letter or bank statements)</li>
-        <li>Current and previous landlord names and phone numbers</li>
-        <li>Employer name, supervisor and phone number</li>
-        <li>Names of everyone who will live in the home</li>
-        <li>Pet details (type, breed, weight), if any</li>
-        <li>Vehicle make, model and plate, if any</li>
-        <li>A debit card, credit card or bank account for the application fee</li>
-      </ul>
-      <p class="fine" style="margin-top:1.2rem">Every adult (18+) who will live in the home completes their own application. Most of our homes are leased on 12-month terms.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band"><div class="wrap">
-  <h2>Questions before you apply?</h2>
-  <p>Call us at {{ site.phone }} or send a quick message. A real person on our Tampa team will get back to you.</p>
-  <a class="btn btn-navy btn-lg" href="/contact.html?topic=application">Ask a question</a>
+<aside class="apside"><div class="sidecard">
+  <h3>Have these ready</h3>
+  <ul class="checks">
+    <li>Photo ID and Social Security number</li>
+    <li>Current (and previous) landlord's name and phone</li>
+    <li>Employer, supervisor and monthly income</li>
+    <li>Names of everyone moving in</li>
+    <li>Pet and vehicle details</li>
+    <li>A card, PayPal or Venmo for the <b class="feeamt">$63</b> fee</li>
+  </ul>
+  <p class="fine" style="margin-top:12px">🔒 Sent over an encrypted connection. Your SSN is stored encrypted and never emailed.</p>
+  <p class="fine" style="margin-top:8px">Questions? <a href="tel:{{ site.phoneRaw }}">{{ site.phone }}</a></p>
+</div></aside>
 </div></section>
+
+<script>
+(function(){
+var CFG={fee:63,paypalClientId:"",feeNote:""};
+var form=document.getElementById("apform"),steps=[].slice.call(document.querySelectorAll(".astep")),cur=0;
+function $(id){return document.getElementById(id)}
+function q(n){return form.elements[n]}
+function val(n){var el=q(n);if(!el)return"";if(el.length&&!el.tagName){for(var i=0;i<el.length;i++)if(el[i].checked)return el[i].value;return""}if(el.type==="checkbox")return el.checked?"yes":"";return (el.value||"").trim()}
+function show(id,on){var el=$(id);if(el)el.style.display=on?"":"none"}
+function req(n,on){var el=q(n);if(el&&el.tagName)el.required=!!on}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function money(v){return v?"$"+Number(String(v).replace(/[^0-9.]/g,"")||0).toLocaleString():""}
+function monthsSince(m){if(!m)return 999;var p=m.split("-"),d=new Date();return (d.getFullYear()-(+p[0]))*12+(d.getMonth()+1-(+p[1]))}
+function setFee(){[].forEach.call(document.querySelectorAll(".feeamt"),function(e){e.textContent="$"+CFG.fee});$("feenote").textContent=CFG.feeNote||""}
+
+// conditional fields
+function sync(){
+  var nm=q("noMiddleName").checked;q("middleName").disabled=nm;req("middleName",!nm);if(nm)q("middleName").value="";
+  var ns=q("noSsn").checked;q("ssn").disabled=ns;$("a-ssn2").disabled=ns;req("ssn",!ns);$("a-ssn2").required=!ns;
+  show("row-co",val("adults")!=="1");show("row-minors",val("minors")!=="0");
+  var pets=val("hasPets")==="yes";show("row-pets",pets);req("petDetails",pets);
+  show("cur-ll",val("curHousing")==="Rent");
+  show("prevres",monthsSince(val("curSince"))<24);
+  var emp=/Employed|Self/.test(val("empStatus"));show("empfields",emp);req("employer",emp);
+  show("prevemp",emp&&monthsSince(val("empSince"))<24);
+  var yes=[val("qEviction"),val("qApplied"),val("qCrime")].indexOf("Yes")>-1;show("row-explain",yes);req("qExplain",yes);
+}
+form.addEventListener("input",sync);form.addEventListener("change",sync);
+
+// SSN formatting + show/hide
+function fmtSsn(e){var d=e.target.value.replace(/\D/g,"").slice(0,9);e.target.value=d.length>5?d.slice(0,3)+"-"+d.slice(3,5)+"-"+d.slice(5):d.length>3?d.slice(0,3)+"-"+d.slice(3):d}
+q("ssn").addEventListener("input",fmtSsn);$("a-ssn2").addEventListener("input",fmtSsn);
+[].forEach.call(document.querySelectorAll("[data-show]"),function(b){b.onclick=function(){var i=$(b.getAttribute("data-show"));i.type=i.type==="password"?"text":"password";b.textContent=i.type==="password"?"Show":"Hide"}});
+
+function drawProg(){$("prog").innerHTML=steps.map(function(s,i){return '<i class="'+(i<=cur?"on":"")+'" title="'+esc(s.getAttribute("data-name"))+'"></i>'}).join("")}
+function go(i){steps[cur].classList.remove("on");cur=i;steps[cur].classList.add("on");drawProg();
+  $("back").style.visibility=cur?"visible":"hidden";$("next").textContent=cur===steps.length-1?"Submit application":"Continue →";
+  $("formerr").innerHTML="";if(cur===steps.length-1)buildReview();
+  var top=$("apcard").getBoundingClientRect().top+window.scrollY-90;if(window.scrollY>top)window.scrollTo({top:top,behavior:"smooth"})}
+
+function checkStep(){
+  var bad=[],els=steps[cur].querySelectorAll("input,select,textarea");
+  [].forEach.call(els,function(el){el.classList.remove("bad");
+    if(el.disabled||el.offsetParent===null&&el.type!=="radio")return;
+    if(el.type==="radio"){if(el.required&&!val(el.name))bad.push(el);return}
+    if(el.type==="checkbox"){if(el.required&&!el.checked)bad.push(el);return}
+    if(!el.checkValidity())bad.push(el)});
+  var msg="Please fill in the highlighted fields.";
+  if(steps[cur].contains(q("ssn"))&&!q("noSsn").checked){var a=q("ssn").value.replace(/\D/g,""),b=$("a-ssn2").value.replace(/\D/g,"");
+    if(a.length!==9){bad.push(q("ssn"));msg="Your SSN should be 9 digits."}else if(a!==b){bad.push($("a-ssn2"));msg="The two SSN entries don't match."}}
+  if(steps[cur].contains(q("dob"))&&val("dob")){var age=(Date.now()-new Date(val("dob")))/31557600000;if(age<18||age>110){bad.push(q("dob"));msg="Applicants must be 18 or older. Please check your date of birth."}}
+  bad.forEach(function(el){el.classList.add("bad")});
+  if(bad.length){$("formerr").innerHTML='<div class="err">'+msg+'</div>';try{bad[0].focus()}catch(e){}return false}
+  return true}
+
+function buildReview(){
+  var mask=val("noSsn")?"None provided":"•••-••-"+q("ssn").value.replace(/\D/g,"").slice(-4);
+  var name=[val("firstName"),val("middleName"),val("lastName"),val("suffix")].filter(Boolean).join(" ");
+  var sec=[["The home",[["Property",val("property")||"Not specified"],["Move-in",val("moveIn")],["Lease",val("leaseTerm")]]],
+    ["About you",[["Name",name],["Other names",val("otherNames")],["Date of birth",val("dob")],["Phone",val("phone")],["Email",val("email")],["SSN",mask],["ID",val("idType")+(val("idNumber")?" ending "+val("idNumber").slice(-4):"")]]],
+    ["Household",[["Adults / children",val("adults")+" / "+val("minors")],["Other adults",val("coApplicants")],["Pets",val("hasPets")==="yes"?val("petDetails"):"None"],["Vehicles",val("vehicles")]]],
+    ["Current address",[["Address",[val("curStreet"),val("curUnit"),val("curCity"),val("curState"),val("curZip")].filter(Boolean).join(", ")],["Since",val("curSince")],["Housing",val("curHousing")+" "+money(val("curRent"))],["Landlord",[val("curLandlord"),val("curLandlordPhone")].filter(Boolean).join(" · ")]]],
+    ["Income",[["Status",val("empStatus")],["Employer",[val("employer"),val("position")].filter(Boolean).join(", ")],["Monthly income",money(val("income"))],["Other income",val("otherIncome")?money(val("otherIncome"))+" ("+val("otherIncomeSource")+")":""]]],
+    ["Emergency contact",[["Name",val("ecName")+(val("ecRelationship")?" ("+val("ecRelationship")+")":"")],["Phone",val("ecPhone")]]],
+    ["Background",[["Eviction / owed landlord",val("qEviction")],["Approved, didn't move in",val("qApplied")],["Crime / adjudication",val("qCrime")],["Explanation",val("qExplain")]]]];
+  $("review").innerHTML=sec.map(function(s){return '<h4>'+s[0]+'</h4><dl>'+s[1].filter(function(r){return r[1]&&r[1].trim()}).map(function(r){return '<dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd>'}).join("")+'</dl>'}).join("");
+  $("a-sigdate").value=new Date().toLocaleDateString();
+}
+
+function collect(){var d={};[].forEach.call(form.elements,function(el){if(!el.name||el.name in d)return;d[el.name]=val(el.name)});
+  d.ssn=d.noSsn?"":q("ssn").value.replace(/\D/g,"");return d}
+
+$("back").onclick=function(){if(cur)go(cur-1)};
+$("next").onclick=function(){if(!checkStep())return;if(cur<steps.length-1)return go(cur+1);submit()};
+
+var busy=false;
+function submit(){if(busy)return;busy=true;var b=$("next");b.disabled=true;b.textContent="Submitting securely…";
+  fetch("/api/apply/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(collect())})
+  .then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})})
+  .then(function(j){form.reset();form.style.display="none";$("prog").style.display="none";startPay(j.id,j.payToken,j.paymentReady)})
+  .catch(function(e){busy=false;b.disabled=false;b.textContent="Submit application";
+    $("formerr").innerHTML='<div class="err">'+esc((e&&e.error)||"We couldn't reach our server. Check your connection and try again, or call {{ site.phone }}.")+'</div>'})}
+
+function startPay(id,tok,ready){var p=$("paystep");p.style.display="block";p.classList.remove("hidden");
+  $("payid").textContent="Application #"+id+". A confirmation email is on its way.";
+  window.scrollTo({top:$("apcard").getBoundingClientRect().top+window.scrollY-90,behavior:"smooth"});
+  if(!ready||!CFG.paypalClientId){show("paywrap",false);show("paylater",true);return}
+  var s=document.createElement("script");
+  s.src="https://www.paypal.com/sdk/js?client-id="+encodeURIComponent(CFG.paypalClientId)+"&currency=USD&intent=capture&enable-funding=venmo";
+  s.onload=function(){paypal.Buttons({style:{layout:"vertical",shape:"rect",label:"pay"},
+    createOrder:function(d,a){return a.order.create({purchase_units:[{amount:{value:String(CFG.fee)},description:"Rental application fee #"+id,custom_id:String(id),invoice_id:"TBPE-APP-"+id}],application_context:{shipping_preference:"NO_SHIPPING"}})},
+    onApprove:function(d,a){return a.order.capture().then(function(det){
+      return fetch("/api/apply/paid",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:id,token:tok,orderId:det.id,amount:CFG.fee,payer:(det.payer||{}).email_address||""})})
+      .then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})})})
+      .then(function(){show("paywrap",false);show("paydone",true);$("payhead").textContent="Application complete"})
+      .catch(function(e){$("payerr").innerHTML='<div class="err">'+esc((e&&e.error)||"Payment went through but we couldn't record it. Please call {{ site.phone }}.")+'</div>'})},
+    onError:function(){$("payerr").innerHTML='<div class="err">The payment didn\'t go through. Please try again or use a different card.</div>'}
+  }).render("#paypal")};
+  s.onerror=function(){$("payerr").innerHTML='<div class="err">The payment window couldn\'t load. Please refresh, or call {{ site.phone }}.</div>'};
+  document.head.appendChild(s)}
+
+// pay-later link: /apply.html?pay=ID&t=TOKEN
+var sp=new URLSearchParams(location.search);
+fetch("/api/apply/config").then(function(r){return r.json()}).then(function(c){CFG=c;setFee()}).catch(function(){}).then(function(){
+  if(sp.get("pay")){form.style.display="none";$("prog").style.display="none";
+    fetch("/api/apply/status?id="+encodeURIComponent(sp.get("pay"))+"&t="+encodeURIComponent(sp.get("t")||"")).then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})})
+    .then(function(j){if(j.paid){var p=$("paystep");p.style.display="block";show("paywrap",false);show("paydone",true);$("payhead").textContent="Already paid";$("payid").textContent="Application #"+j.id}
+      else{startPay(j.id,sp.get("t"),true);$("payhead").textContent="Hi "+j.firstName+", pay your application fee"}})
+    .catch(function(e){var p=$("paystep");p.style.display="block";show("paywrap",false);$("payhead").textContent="Link problem";$("payerr").innerHTML='<div class="err">'+esc((e&&e.error)||"Something went wrong.")+'</div>'})}
+});
+setFee();sync();go(0);
+})();
+</script>
