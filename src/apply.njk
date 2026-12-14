@@ -207,7 +207,7 @@ description: "Apply to rent with Tampa Bay Property Experts. One secure online a
   </div>
 
   <div class="navrow" id="navrow">
-    <button type="button" class="btn btn-ghost" id="back" style="border:1px solid var(--line)">← Back</button>
+    <button type="button" class="btn" id="back" style="background:#fff;color:var(--navy);border:2px solid var(--navy)">← Back</button>
     <button type="button" class="btn btn-primary btn-lg" id="next">Continue →</button>
   </div>
   <div id="formerr"></div>
@@ -225,7 +225,9 @@ description: "Apply to rent with Tampa Bay Property Experts. One secure online a
         <p class="fine" id="feenote"></p>
         <div class="payopts">
           <div class="payopt"><h3>PayPal</h3><p>Pay with your PayPal account or any debit/credit card through PayPal. Opens in a new tab.</p><a class="btn paypal-btn" id="ppbtn" href="#" target="_blank" rel="noopener">Pay with PayPal</a></div>
-          <div class="payopt"><h3>Zelle</h3><p>Prefer Zelle? Tap below and we'll text you our Zelle info. Put your application # in the memo.</p><button type="button" class="btn zelle-btn" id="zbtn">Pay with Zelle</button></div>
+          <div class="payopt"><h3>Zelle</h3><p>Send <b class="feeamt">$60</b> in your bank's app to:</p>
+            <div style="background:#f3edfc;border-radius:10px;padding:10px 12px;margin-bottom:.8rem;font-size:.95rem;line-height:1.5"><b id="zname">Tampa Bay Property Experts</b><br><b id="zhandle" style="font-size:1.1rem">(813) 970-2899</b><br><span style="font-size:.85rem">Memo: <b>Application #<span id="zmemo"></span></b></span></div>
+            <button type="button" class="btn zelle-btn" id="zbtn">I sent it with Zelle</button></div>
         </div>
         <div id="paymsg" style="margin-top:16px"></div>
         <p class="fine" style="margin-top:12px">We start screening once your fee is received. You'll get a confirmation email with these options too.</p>
@@ -365,8 +367,9 @@ function startPay(id,tok,ppUrl){var p=$("paystep");p.style.display="block";p.cla
   function choose(m){return fetch("/api/apply/choice",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:id,token:tok,method:m})}).catch(function(){})}
   if(ppUrl){$("ppbtn").href=ppUrl;$("ppbtn").onclick=function(){choose("PayPal");$("paymsg").innerHTML='<div class="note-box">PayPal opened in a new tab. Once you finish paying there, you\'re all set. We\'ll be in touch about next steps.</div>'}}
   else{$("ppbtn").closest(".payopt").style.display="none"}
-  $("zbtn").onclick=function(){$("zbtn").disabled=true;choose("Zelle").then(function(){$("zbtn").textContent="Request sent ✓";
-    $("paymsg").innerHTML='<div class="note-box">Got it. Our team will text you our Zelle info shortly (during business hours). Please put <b>#'+esc(id)+'</b> in the Zelle memo.</div>'})}}
+  $("zmemo").textContent=id;if(CFG.zelleName)$("zname").textContent=CFG.zelleName;if(CFG.zelleHandle)$("zhandle").textContent=CFG.zelleHandle;
+  $("zbtn").onclick=function(){$("zbtn").disabled=true;choose("Zelle").then(function(){$("zbtn").textContent="Thanks! ✓";
+    $("paymsg").innerHTML='<div class="note-box">Thank you! We\'ll confirm once your Zelle payment arrives and then start screening.</div>'})}}
 
 // pay-later link: /apply.html?pay=ID&t=TOKEN
 var sp=new URLSearchParams(location.search);
