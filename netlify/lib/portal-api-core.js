@@ -153,6 +153,10 @@ async function handle(event) {
         const rec = await A.markPaid(as, id, { method: body.method || "Other", ref: body.ref, amount: body.amount, verified: true }, user.name);
         return rec ? json(200, rec) : json(404, { error: "Not found" });
       }
+      if (id && act === "doc" && method === "GET") {
+        const r = await A.getEsaDoc(as, id, user);
+        return r ? json(200, r) : json(404, { error: "Not found" });
+      }
       if (id && act === "pay-link" && method === "GET") return json(200, { link: A.payLink(event, id) });
     }
 

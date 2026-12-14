@@ -47,6 +47,13 @@ function decrypt(box) {
 // ---------- helpers ----------
 const clean = (v, max = 500) => (v == null ? "" : String(v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").slice(0, max).trim());
 const digits = (v) => String(v || "").replace(/\D/g, "");
+function cleanList(arr, keys) {
+  return (Array.isArray(arr) ? arr : []).slice(0, 12).map((o) => {
+    const out = {};
+    for (const k of keys) out[k] = clean(o && o[k], 120);
+    return out;
+  }).filter((o) => Object.values(o).some(Boolean));
+}
 const STATUSES = ["new", "reviewing", "screening", "approved", "denied", "withdrawn"];
 
 // Whitelisted applicant fields (name -> max length). Anything not listed is dropped.
@@ -97,6 +104,11 @@ async function createApplication(s, d, meta = {}) {
   for (const [k, max] of Object.entries(FIELDS)) rec[k] = clean(d[k], max);
   const ssn = digits(d.ssn);
   const idNumber = clean(d.idNumber, 60);
+  rec.occupants = cleanList(d.occupants, ["name", "dob", "rel"]);
+  rec.petList = cleanList(d.petList, ["type", "breed", "weight", "age"]);
+  rec.vehicleList = cleanList(d.vehicleList, ["make", "model", "year", "color", "plate"]);
+  rec.hasPets = rec.petList.length ? "yes" : "no";
+  rec.esaDoc = "";
   rec.ssnLast4 = ssn.length === 9 ? ssn.slice(-4) : "";
   rec.idLast4 = idNumber ? idNumber.slice(-4) : "";
   rec.hasSecure = !!(ssn || idNumber);
@@ -154,6 +166,25 @@ async function revealSecure(s, id, user) {
   await saveApp(s, rec, user.name, "Viewed SSN / ID number");
   return { rec, secure };
 }
+async function saveEsaDoc(s, id, doc) {
+  const rec = await getApplication(s, id);
+  if (!rec || !doc || !doc.data) return null;
+  if (doc.data.length > 4.2e6) throw new Error("File too large");
+  const name = clean(doc.name, 120) || "documentation";
+  await s.setJSON(`doc/${rec.id}`, encrypt({ name, type: clean(doc.type, 80), data: String(doc.data) }));
+  rec.esaDoc = name;
+  return saveApp(s, rec, "Applicant", `Uploaded RSA/ESA documentation (${name})`);
+}
+async function getEsaDoc(s, id, user) {
+  const rec = await getApplication(s, id);
+  if (!rec) return null;
+  const box = await s.get(`doc/${rec.id}`, { type: "json" });
+  if (!box) return { doc: null };
+  const doc = decrypt(box);
+  await saveApp(s, rec, user.name, "Opened RSA/ESA documentation");
+  return { doc };
+}
+
 async function deleteSecure(s, id, user) {
   const rec = await getApplication(s, id);
   if (!rec) return null;
@@ -165,6 +196,7 @@ async function deleteApplication(s, id) {
   const rec = await getApplication(s, id);
   if (!rec) return false;
   await s.delete(`sec/${rec.id}`);
+  await s.delete(`doc/${rec.id}`);
   await s.delete(`app/${rec.id}`);
   return true;
 }
@@ -211,8 +243,9 @@ function summaryText(r) {
     `Phone: ${r.phone}   Email: ${r.email}`,
     `Home applying for: ${r.property || "Not specified"}`,
     `Desired move-in: ${r.moveIn}`,
-    `Occupants: ${r.adults || "1"} adult(s), ${r.minors || "0"} minor(s)${r.coApplicants ? " · Other adults: " + r.coApplicants : ""}`,
-    `Pets: ${r.hasPets === "yes" ? r.petDetails || "Yes" : "None"}${r.assistanceAnimal === "yes" ? " (assistance animal)" : ""}`,
+    `Other occupants: ${(r.occupants || []).length ? r.occupants.map((o) => o.name + (o.rel ? " (" + o.rel + ")" : "")).join("; ") : "None"}`,
+    `Pets: ${(r.petList || []).length ? r.petList.map((p) => [p.type, p.breed, p.weight && p.weight + " lbs"].filter(Boolean).join(" ")).join("; ") : "None"}${r.assistanceAnimal === "yes" ? " · RSA/ESA: yes" + (r.esaDoc ? " (document uploaded)" : " (documentation needed)") : ""}`,
+    `Vehicles: ${(r.vehicleList || []).length ? r.vehicleList.map((v) => [v.year, v.color, v.make, v.model].filter(Boolean).join(" ") + (v.plate ? " plate " + v.plate.toUpperCase() : "")).join("; ") : "None"}`,
     `Current: ${r.curStreet}${r.curUnit ? " " + r.curUnit : ""}, ${r.curCity}, ${r.curState} ${r.curZip} since ${r.curSince} · ${r.curHousing} ${money(r.curRent)}`,
     `Employment: ${r.empStatus}${r.employer ? " at " + r.employer : ""}${r.position ? " (" + r.position + ")" : ""} · Income ${money(r.income)}/mo${r.otherIncome ? " + " + money(r.otherIncome) + "/mo other" : ""}`,
     `Background answers: Eviction/owe landlord: ${r.qEviction} · Applied, didn't move in: ${r.qApplied} · Crime/adjudication: ${r.qCrime}`,
@@ -256,5 +289,5 @@ async function emailPaid(event, r) {
 module.exports = {
   cfg, store, setStoreForTests, encrypt, decrypt, validate, createApplication, getApplication, listApplications,
   updateApplication, addAppNote, revealSecure, deleteSecure, deleteApplication, markPaid, verifyPayPal,
-  payToken, checkPayToken, payLink, paypalLink, setFeeChoice, emailNew, emailZelle, emailPaid, fullName, STATUSES, FIELDS,
+  payToken, checkPayToken, payLink, saveEsaDoc, getEsaDoc, paypalLink, setFeeChoice, emailNew, emailZelle, emailPaid, fullName, STATUSES, FIELDS,
 };

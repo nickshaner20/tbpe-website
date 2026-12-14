@@ -19,7 +19,7 @@ async function handle(event) {
 
     if (parts[0] === "submit" && method === "POST") {
       if (body.website) return json(200, { ok: true, id: "0" }); // honeypot: pretend success
-      if (JSON.stringify(body).length > 40000) return json(413, { error: "Application is too large" });
+      if (JSON.stringify(body).length > 60000) return json(413, { error: "Application is too large" });
       const errors = A.validate(body);
       if (errors.length) return json(400, { error: "Please complete the required fields.", fields: errors });
       const h = event.headers || {};
@@ -34,6 +34,14 @@ async function handle(event) {
       const rec = await A.getApplication(s, q.id);
       if (!rec) return json(404, { error: "Application not found" });
       return json(200, { id: rec.id, firstName: rec.firstName, fee: rec.fee.amount, paid: rec.fee.status === "paid", paypalUrl: A.paypalLink(event, rec.id) });
+    }
+
+    if (parts[0] === "doc" && method === "POST") {
+      if (!A.checkPayToken(body.id, body.token)) return json(403, { error: "Invalid session" });
+      try {
+        const rec = await A.saveEsaDoc(s, body.id, body.doc);
+        return rec ? json(200, { ok: true }) : json(404, { error: "Not found" });
+      } catch (e) { return json(413, { error: "That file is too large. Please send it to us by email instead." }); }
     }
 
     if (parts[0] === "choice" && method === "POST") {
