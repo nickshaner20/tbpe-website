@@ -258,7 +258,7 @@ async function emailNew(event, r) {
   await P.sendMail({
     to: P.recipients("applications"), replyTo: r.email,
     subject: `New rental application #${r.id}: ${fullName(r)}${r.property ? " · " + r.property : ""}`,
-    text: `${summaryText(r)}\nFee: $${cfg().fee}, not paid yet. Applicant pays by PayPal or Zelle (memo #${r.id}); mark it paid in the portal when it arrives.\n\nFull application (SSN, ID, history, references):\n${portal}`,
+    text: `${summaryText(r)}\nFee: $${cfg().fee}, not paid yet. Applicant pays by PayPal or Zelle (Zelle memo = property address); mark it paid in the portal when it arrives.\n\nFull application (SSN, ID, history, references):\n${portal}`,
   });
   const pp = paypalLink(event, r.id);
   await P.sendMail({
@@ -266,7 +266,7 @@ async function emailNew(event, r) {
     subject: `We received your rental application (#${r.id})`,
     text: `Hi ${r.firstName},\n\nThanks for applying with Tampa Bay Property Experts. Your application #${r.id} is in.\n\n` +
       `The $${cfg().fee} application fee can be paid two ways:\n` + (pp ? `- PayPal: ${pp}\n` : "") +
-      `- Zelle: send $${cfg().fee} to ${cfg().zelleName}, ${cfg().zelleHandle}. Put #${r.id} in the memo.\n\n` +
+      `- Zelle: send $${cfg().fee} to ${cfg().zelleName}, ${cfg().zelleHandle}. Put ${r.property ? "the property address (" + r.property + ")" : "the address of the home you're applying for"} in the memo.\n\n` +
       `We start screening once the fee is received, and review applications in the order they're completed. Questions? Call 813.390.0893.\n\nTampa Bay Property Experts`,
   });
 }

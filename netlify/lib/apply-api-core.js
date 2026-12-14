@@ -33,7 +33,7 @@ async function handle(event) {
       if (!A.checkPayToken(q.id, q.t)) return json(403, { error: "This payment link is invalid or expired. Call 813.390.0893." });
       const rec = await A.getApplication(s, q.id);
       if (!rec) return json(404, { error: "Application not found" });
-      return json(200, { id: rec.id, firstName: rec.firstName, fee: rec.fee.amount, paid: rec.fee.status === "paid", paypalUrl: A.paypalLink(event, rec.id) });
+      return json(200, { id: rec.id, firstName: rec.firstName, property: rec.property || "", fee: rec.fee.amount, paid: rec.fee.status === "paid", paypalUrl: A.paypalLink(event, rec.id) });
     }
 
     if (parts[0] === "doc" && method === "POST") {
