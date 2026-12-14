@@ -226,7 +226,7 @@ description: "Apply to rent with Tampa Bay Property Experts. One secure online a
         <div class="payopts">
           <div class="payopt"><h3>PayPal</h3><p>Pay with your PayPal account or any debit/credit card through PayPal. Opens in a new tab.</p><a class="btn paypal-btn" id="ppbtn" href="#" target="_blank" rel="noopener">Pay with PayPal</a></div>
           <div class="payopt"><h3>Zelle</h3><p>Send <b class="feeamt">$60</b> in your bank's app to:</p>
-            <div style="background:#f3edfc;border-radius:10px;padding:10px 12px;margin-bottom:.8rem;font-size:.95rem;line-height:1.5"><b id="zname">Tampa Bay Property Experts</b><br><b id="zhandle" style="font-size:1.1rem">(813) 970-2899</b><br><span style="font-size:.85rem">Memo: <b>Application #<span id="zmemo"></span></b></span></div>
+            <div style="background:#f3edfc;border-radius:10px;padding:10px 12px;margin-bottom:.8rem;font-size:.95rem;line-height:1.5"><b id="zname">Tampa Bay Property Experts</b><br><b id="zhandle" style="font-size:1.1rem">(813) 970-2899</b><br><span style="font-size:.85rem">Memo: <b id="zmemo">the address of the home you're applying for</b></span></div>
             <button type="button" class="btn zelle-btn" id="zbtn">I sent it with Zelle</button></div>
         </div>
         <div id="paymsg" style="margin-top:16px"></div>
@@ -357,17 +357,17 @@ function submit(){if(busy)return;busy=true;var b=$("next");b.disabled=true;b.tex
   .then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})})
   .then(function(j){return readDoc().then(function(doc){if(!doc)return j;b.textContent="Uploading document…";
       return fetch("/api/apply/doc",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:j.id,token:j.payToken,doc:doc})}).then(function(){return j},function(){return j})})})
-  .then(function(j){form.reset();form.style.display="none";$("prog").style.display="none";startPay(j.id,j.payToken,j.paypalUrl)})
+  .then(function(j){var prop=val("property");form.reset();form.style.display="none";$("prog").style.display="none";startPay(j.id,j.payToken,j.paypalUrl,prop)})
   .catch(function(e){busy=false;b.disabled=false;b.textContent="Submit application";
     $("formerr").innerHTML='<div class="err">'+esc((e&&e.error)||"We couldn't reach our server. Check your connection and try again, or call {{ site.phone }}.")+'</div>'})}
 
-function startPay(id,tok,ppUrl){var p=$("paystep");p.style.display="block";p.classList.remove("hidden");
+function startPay(id,tok,ppUrl,prop){var p=$("paystep");p.style.display="block";p.classList.remove("hidden");
   $("payid").textContent="Application #"+id+". A confirmation email is on its way.";
   window.scrollTo({top:$("apcard").getBoundingClientRect().top+window.scrollY-90,behavior:"smooth"});
   function choose(m){return fetch("/api/apply/choice",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:id,token:tok,method:m})}).catch(function(){})}
   if(ppUrl){$("ppbtn").href=ppUrl;$("ppbtn").onclick=function(){choose("PayPal");$("paymsg").innerHTML='<div class="note-box">PayPal opened in a new tab. Once you finish paying there, you\'re all set. We\'ll be in touch about next steps.</div>'}}
   else{$("ppbtn").closest(".payopt").style.display="none"}
-  $("zmemo").textContent=id;if(CFG.zelleName)$("zname").textContent=CFG.zelleName;if(CFG.zelleHandle)$("zhandle").textContent=CFG.zelleHandle;
+  if(prop)$("zmemo").textContent=prop;if(CFG.zelleName)$("zname").textContent=CFG.zelleName;if(CFG.zelleHandle)$("zhandle").textContent=CFG.zelleHandle;
   $("zbtn").onclick=function(){$("zbtn").disabled=true;choose("Zelle").then(function(){$("zbtn").textContent="Thanks! ✓";
     $("paymsg").innerHTML='<div class="note-box">Thank you! We\'ll confirm once your Zelle payment arrives and then start screening.</div>'})}}
 
@@ -379,7 +379,7 @@ fetch("/api/apply/config").then(function(r){return r.json()}).then(function(c){C
   if(sp.get("pay")){form.style.display="none";$("prog").style.display="none";
     fetch("/api/apply/status?id="+encodeURIComponent(sp.get("pay"))+"&t="+encodeURIComponent(sp.get("t")||"")).then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})})
     .then(function(j){if(j.paid){var p=$("paystep");p.style.display="block";show("paywrap",false);show("paydone",true);$("payhead").textContent="Already paid";$("payid").textContent="Application #"+j.id}
-      else{startPay(j.id,sp.get("t"),j.paypalUrl);$("payhead").textContent="Hi "+j.firstName+", pay your application fee"}})
+      else{startPay(j.id,sp.get("t"),j.paypalUrl,j.property);$("payhead").textContent="Hi "+j.firstName+", pay your application fee"}})
     .catch(function(e){var p=$("paystep");p.style.display="block";show("paywrap",false);$("payhead").textContent="Link problem";$("payerr").innerHTML='<div class="err">'+esc((e&&e.error)||"Something went wrong.")+'</div>'})}
 });
 setFee();sync();go(0);
