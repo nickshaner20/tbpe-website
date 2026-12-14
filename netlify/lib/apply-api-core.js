@@ -14,7 +14,7 @@ async function handle(event) {
     const c = A.cfg();
 
     if (parts[0] === "config" && method === "GET") {
-      return json(200, { fee: c.fee, currency: c.currency, feeNote: c.feeNote || "" });
+      return json(200, { fee: c.fee, currency: c.currency, feeNote: c.feeNote || "", zelleName: c.zelleName, zelleHandle: c.zelleHandle });
     }
 
     if (parts[0] === "submit" && method === "POST") {
@@ -51,9 +51,6 @@ async function handle(event) {
       const before = await A.getApplication(s, body.id);
       if (!before) return json(404, { error: "Application not found" });
       const rec = await A.setFeeChoice(s, body.id, m);
-      if (m === "Zelle" && before.fee.choice !== "Zelle" && rec.fee.status !== "paid") {
-        try { await A.emailZelle(event, rec); } catch (e) { console.error("Zelle email failed:", e.message); }
-      }
       return json(200, { ok: true });
     }
 
