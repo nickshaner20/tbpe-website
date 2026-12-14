@@ -10,8 +10,23 @@ description: "Browse homes for rent across Tampa, St. Petersburg, Wesley Chapel 
   <p>Every home below is managed by our local team. Listings update automatically, so if you see it here, it's available. Click any home for photos and details, then apply online in minutes.</p>
 </div></section>
 
+{% if site.mlsIdxUrl %}
 <section style="padding-top:48px">
   <div class="wrap">
+    <div class="rentals-shell">
+      <div class="rentals-bar">
+        <span class="live-dot">Our rental listings on the MLS · updated automatically</span>
+        <span class="fine">Pending and leased homes update on their own.</span>
+      </div>
+      <iframe src="{{ site.mlsIdxUrl }}" title="Tampa Bay Property Experts rental listings from Stellar MLS" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section style="padding-top:{% if site.mlsIdxUrl %}28px{% else %}48px{% endif %}">
+  <div class="wrap">
+    {% if site.mlsIdxUrl %}<h2 style="font-size:1.4rem;margin-bottom:12px">More homes managed by our team</h2>{% endif %}
     <div class="rentals-shell">
       <div class="rentals-bar">
         <span class="live-dot">Live listings · updated automatically</span>
