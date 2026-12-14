@@ -1,59 +1,8 @@
 ---
-layout: base.njk
 permalink: "team.html"
-title: "Our Team | Tampa Bay Property Experts"
-description: "Meet the Tampa Bay Property Experts team: licensed real estate professionals managing rentals across Tampa Bay. Direct phone and email for each team member."
+eleventyExcludeFromCollections: true
 ---
-<style>
-.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-@media(max-width:1000px){.team-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.team-grid{grid-template-columns:1fr}}
-.tm{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
-.tm .ph{aspect-ratio:4/5;background:linear-gradient(135deg,var(--navy),#16415f);display:grid;place-items:center;overflow:hidden}
-.tm .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.tm .ph span{font-family:'Space Grotesk';font-size:3.4rem;font-weight:700;color:#fff;letter-spacing:.04em;opacity:.9}
-.tm .bd{padding:20px 22px 22px;display:flex;flex-direction:column;gap:.3rem;flex:1}
-.tm h3{font-size:1.2rem;margin:0}
-.tm .role{color:var(--teal-d);font-weight:600;font-size:.9rem}
-.tm .lic{color:var(--muted);font-size:.82rem}
-.tm .ct{margin-top:.7rem;display:flex;flex-direction:column;gap:.3rem;font-size:.92rem}
-.tm .ct a{color:var(--navy);word-break:break-all}.tm .ct a:hover{color:var(--teal-d)}
-</style>
-
-<section class="phero" style="padding:58px 0 50px"><div class="wrap">
-  <div class="crumbs"><a href="/">Home</a> › Our Team</div>
-  <h1>Meet our team</h1>
-  <p>A small, local team of licensed professionals. When you call, you get one of us, not a call center.</p>
-</div></section>
-
-<section style="padding-top:48px"><div class="wrap">
-  <div class="team-grid">
-  {% for m in team %}
-    <div class="tm">
-      <div class="ph">{% if m.photo %}<img src="{{ m.photo }}" alt="{{ m.name }}, {{ m.title or m.license }}" loading="lazy">{% else %}<span>{% for w in m.name.split(" ") %}{{ w[0] }}{% endfor %}</span>{% endif %}</div>
-      <div class="bd">
-        <h3>{{ m.name }}</h3>
-        {% if m.title %}<div class="role">{{ m.title }}</div>{% endif %}
-        {% if m.license %}<div class="lic">{{ m.license }}</div>{% endif %}
-        <div class="ct">
-          <a href="tel:{{ m.tel }}">📞 {{ m.phone }}</a>
-          <a href="mailto:{{ m.email }}">✉️ {{ m.email }}</a>
-        </div>
-      </div>
-    </div>
-  {% endfor %}
-  </div>
-
-  <div class="note-box" style="margin-top:34px">
-    <b>{{ site.legalName }}</b><br>
-    Mailing address: {{ site.mailingAddress }}<br>
-    Licensed location: {{ site.licensedAddress }}<br>
-    {{ site.brokerName }}, Broker Owner {{ site.license }}
-  </div>
-</div></section>
-
-<section class="band"><div class="wrap">
-  <h2>Need maintenance?</h2>
-  <p>Current residents: submit a maintenance request online. For emergencies, submit the form and call {{ site.emergencyPhone }}.</p>
-  <a class="btn btn-navy btn-lg" href="/maintenance.html">Submit a maintenance request</a>
-</div></section>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Our Team | Tampa Bay Property Experts</title>
+<link rel="canonical" href="{{ site.domain }}/contact.html">
+<meta http-equiv="refresh" content="0; url=/contact.html#team"><meta name="robots" content="noindex"></head>
+<body><p>Our team is now on the <a href="/contact.html#team">Contact page</a>.</p></body></html>

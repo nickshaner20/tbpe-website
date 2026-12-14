@@ -1,22 +1,58 @@
 ---
 layout: base.njk
 permalink: "contact.html"
-title: "Contact Us | Tampa Bay Property Experts"
-description: "Contact Tampa Bay Property Experts. Call 813.390.0893 or send a message about property management, renting a home, or your current lease anywhere in Tampa Bay."
+title: "Contact Us & Our Team | Tampa Bay Property Experts"
+description: "Contact Tampa Bay Property Experts and meet our team. Direct phone and email for each team member, our mailing address, and a quick message form."
 ---
+<style>
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+@media(max-width:1000px){.team-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.team-grid{grid-template-columns:1fr}}
+.tm{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.tm .ph{aspect-ratio:4/5;background:linear-gradient(135deg,var(--navy),#16415f);display:grid;place-items:center;overflow:hidden}
+.tm .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.tm .ph span{font-family:'Space Grotesk';font-size:3.4rem;font-weight:700;color:#fff;letter-spacing:.04em;opacity:.9}
+.tm .bd{padding:20px 22px 22px;display:flex;flex-direction:column;gap:.3rem;flex:1}
+.tm h3{font-size:1.2rem;margin:0}
+.tm .role{color:var(--teal-d);font-weight:600;font-size:.9rem}
+.tm .lic{color:var(--muted);font-size:.82rem}
+.tm .ct{margin-top:.7rem;display:flex;flex-direction:column;gap:.3rem;font-size:.92rem}
+.tm .ct a{color:var(--navy);word-break:break-all}.tm .ct a:hover{color:var(--teal-d)}
+</style>
 <section class="phero" style="padding:62px 0 54px;--hero-img:url(https://images.unsplash.com/photo-1609964956781-519678450be5?auto=format&fit=crop&w=2000&q=80)"><div class="wrap">
-  <div class="crumbs"><a href="/">Home</a> › Contact</div>
-  <h1>Talk to our Tampa team</h1>
-  <p>Questions about managing your property, renting a home, or your current lease? Send a message and a real person will get back to you.</p>
+  <div class="crumbs"><a href="/">Home</a> › Contact &amp; Team</div>
+  <h1>Contact our Tampa team</h1>
+  <p>A small, local team of licensed professionals. Reach any of us directly below, or send a message and a real person will get back to you.</p>
 </div></section>
 
-<section><div class="wrap" style="display:grid;grid-template-columns:.9fr 1.1fr;gap:46px;align-items:start">
+<section id="team" style="padding-top:48px;scroll-margin-top:90px"><div class="wrap">
+  <h2 style="font-size:1.7rem;margin-bottom:1.2rem">Meet our team</h2>
+  <div class="team-grid">
+  {% for m in team %}
+    <div class="tm">
+      <div class="ph">{% if m.photo %}<img src="{{ m.photo }}" alt="{{ m.name }}, {{ m.title or m.license }}" loading="lazy">{% else %}<span>{% for w in m.name.split(" ") %}{{ w[0] }}{% endfor %}</span>{% endif %}</div>
+      <div class="bd">
+        <h3>{{ m.name }}</h3>
+        {% if m.title %}<div class="role">{{ m.title }}</div>{% endif %}
+        {% if m.license %}<div class="lic">{{ m.license }}</div>{% endif %}
+        <div class="ct">
+          <a href="tel:{{ m.tel }}">📞 {{ m.phone }}</a>
+          <a href="mailto:{{ m.email }}">✉️ {{ m.email }}</a>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+  </div>
+
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap" style="display:grid;grid-template-columns:.9fr 1.1fr;gap:46px;align-items:start">
   <div>
-    <h2 style="font-size:1.7rem;margin-bottom:1rem">Reach us directly</h2>
+    <h2 style="font-size:1.7rem;margin-bottom:1rem">Company contact</h2>
     <div class="card" style="margin-bottom:14px"><h3 style="font-size:1.05rem">📞 Phone</h3><p><a href="tel:{{ site.phoneRaw }}" style="color:var(--teal-d);font-weight:600">{{ site.phone }}</a><br><span style="font-size:.86rem;color:var(--muted)">{{ site.hours }}</span></p></div>
     <div class="card" style="margin-bottom:14px"><h3 style="font-size:1.05rem">✉️ Email</h3><p><a href="mailto:{{ site.email }}" style="color:var(--teal-d);font-weight:600">{{ site.email }}</a></p></div>
     <div class="card" style="margin-bottom:14px"><h3 style="font-size:1.05rem">📬 Mailing address</h3><p>{{ site.legalName }}<br>{{ site.mailingAddress }}<br><span style="font-size:.86rem;color:var(--muted)">Licensed location: {{ site.licensedAddress }}</span></p></div>
-    <div class="card" style="margin-bottom:14px"><h3 style="font-size:1.05rem">🏛️ Broker</h3><p>{{ site.brokerName }}, Broker Owner {{ site.license }}<br><a href="mailto:{{ site.brokerEmail }}" style="color:var(--teal-d)">{{ site.brokerEmail }}</a> · <a href="tel:{{ site.brokerPhoneRaw }}" style="color:var(--teal-d)">{{ site.brokerPhone }}</a><br><a href="/team.html" style="color:var(--teal-d);font-weight:600">Meet the whole team →</a></p></div>
+    <div class="card" style="margin-bottom:14px"><h3 style="font-size:1.05rem">🏛️ Broker</h3><p>{{ site.brokerName }}, Broker Owner {{ site.license }}<br><a href="mailto:{{ site.brokerEmail }}" style="color:var(--teal-d)">{{ site.brokerEmail }}</a> · <a href="tel:{{ site.brokerPhoneRaw }}" style="color:var(--teal-d)">{{ site.brokerPhone }}</a></p></div>
     <div class="card"><h3 style="font-size:1.05rem">🔧 Current tenant with a repair?</h3><p>Use the <a href="/maintenance.html" style="color:var(--teal-d);font-weight:600">maintenance request form</a> so it goes straight to our maintenance team. Emergencies: submit the form <b>and</b> call <a href="tel:{{ site.emergencyPhoneRaw }}" style="color:var(--teal-d);font-weight:600">{{ site.emergencyPhone }}</a>.</p></div>
   </div>
   <div class="form-card">
